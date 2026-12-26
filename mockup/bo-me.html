@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanji">
+<title>Góc bố mẹ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="chung.js"></script>
+<script>
+// Khóa bằng mã để bé không tự đổi mục tiêu. Bản mockup nhận 4 số bất kỳ.
+const unlock = () => {
+const N = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']; let per = 1, on = [1, 1, 1, 1, 1, 1, 0];
+shell('bo-me', `<div class="wrap"><h1>Góc bố mẹ</h1><div class="two"><section class="card col"><h2>Mục tiêu học</h2>
+<div class="row"><span>Bài mới mỗi ngày</span><div class="row" style="flex:none;gap:.5rem"><button class="btn line step" id="less" aria-label="Giảm số bài">−</button><b id="per" style="flex:none;font-size:1.625rem;font-weight:900;width:1.25rem;text-align:center"></b><button class="btn line step" id="more" aria-label="Tăng số bài">+</button></div></div>
+<div><p style="margin-bottom:0.5rem">Ngày học trong tuần</p><div class="days">${N.map(d => `<button class="opt">${d}</button>`).join('')}</div></div>
+<div style="border-radius:1rem;background:#d7ffb8;color:#2f6300;padding:1rem 1.125rem"><p>Dự kiến học xong khóa</p><div id="fin" style="font-size:1.75rem;font-weight:900;line-height:1.3"></div><p class="small">Sau hôm nay còn 16 bài</p></div>
+<div class="row"><span>Khi lỡ một ngày</span><span class="mut">Bù thêm 1 bài mỗi ngày</span></div>
+<div><label for="gift" style="display:block;margin-bottom:0.5rem">Phần thưởng khi đạt mục tiêu</label><input class="gift" id="gift" value="Đi thủy cung"></div></section>
+<div class="col"><section class="card col"><h2>Khóa học</h2><div class="row"><div>Kanji lớp 1<div class="small mut">26 bài, đã học ${done} bài</div></div><span style="color:#2f6b00">Đang học</span></div><div class="row"><div>Toán lớp 2: Cộng trừ có nhớ<div class="small mut">18 bài, thêm từ file</div></div><button class="btn line">Chọn</button></div><button class="btn blue">Thêm khóa từ file</button><p class="small mut">Nhận file JSON, hoặc bảng tính CSV gồm bài, chữ, cách đọc, nghĩa.</p></section>
+<section class="card col" style="gap:0.75rem"><h2>Chữ con hay nhầm</h2>${[['千', 4, 8], ['石', 3, 7], ['草', 2, 6]].map(([k, a, b]) => `<div style="display:grid;grid-template-columns:2.375rem minmax(0,1fr) 4.125rem;gap:0.75rem;align-items:center"><span lang="ja" style="font-size:1.875rem;line-height:1">${k}</span><div class="bar"><i style="--p:${a / b * 100}%;background:#ff4b4b"></i></div><span class="small">sai ${a}/${b}</span></div>`).join('')}</section>
+<div class="row"><span class="small mut">Dữ liệu chỉ nằm trên máy này.</span><button class="btn line">Lưu bản sao</button></div></div></div></div>`);
+const draw = () => {
+  $('#per').textContent = per; $('#less').disabled = per === 1; $('#more').disabled = per === 4;
+  $$('.days .opt').forEach((b, i) => { b.classList.toggle('on', !!on[i]); b.setAttribute('aria-pressed', !!on[i]); });
+  const d = new Date(2027, 0, 14, 12); let left = 16; while (left > 0) { d.setDate(d.getDate() + 1); if (on[(d.getDay() + 6) % 7]) left -= per; }
+  $('#fin').textContent = `${d.getDay() ? 'Thứ ' + (d.getDay() + 1) : 'Chủ nhật'}, ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+};
+$('#less').onclick = () => { per--; draw(); }; $('#more').onclick = () => { per++; draw(); };
+$$('.days .opt').forEach((b, i) => b.onclick = () => { if (on[i] && on.filter(Boolean).length === 1) return; on[i] = +!on[i]; draw(); });
+draw();
+};
+let pin = '';
+shell('bo-me', `<div class="pin">${daruma(104)}<div><h1>Nhập mã bố mẹ</h1><p class="mut">Bản thử: bấm 4 số bất kỳ</p></div><div class="dots" role="status" aria-label="Đã nhập 0 trên 4 số">${'<i></i>'.repeat(4)}</div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, 'x'].map(k => k === '' ? '<span></span>' : `<button class="btn line" data-k="${k}" ${k === 'x' ? 'aria-label="Xóa"' : ''}>${k === 'x' ? I.xoa() : k}</button>`).join('')}</div></div>`);
+$$('.keys .btn').forEach(b => b.onclick = () => {
+  pin = b.dataset.k === 'x' ? pin.slice(0, -1) : pin + b.dataset.k;
+  $$('.dots i').forEach((d, i) => d.classList.toggle('on', i < pin.length)); $('.dots').ariaLabel = `Đã nhập ${pin.length} trên 4 số`;
+  if (pin.length === 4) setTimeout(unlock, 180);
+});
+</script>
+</body>
+</html>

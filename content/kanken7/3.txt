@@ -1,0 +1,135 @@
+## Phố xá và công việc
+# Phố và lâu đài
+街|NHAI|phố xá|ガイ、カイ|まち|街=まち=khu phố;商店街=しょうてんがい=phố mua sắm;街角=まちかど=góc phố|{商[しょう]店[てん]街[がい]}でくだものを買[か]う。|Mua trái cây ở phố mua sắm.
+建|KIẾN|xây dựng|ケン、コン|た(てる)、た(つ)|建てる=たてる=xây;建物=たてもの=tòa nhà;建国=けんこく=lập quốc|新[あたら]しい家[いえ]を{建[た]てる}。|Xây nhà mới.
+城|THÀNH|lâu đài|ジョウ|しろ|城=しろ=lâu đài;城下町=じょうかまち=phố dưới chân thành;古城=こじょう=thành cổ|山[やま]の上[うえ]に古[ふる]い{城[しろ]}がある。|Trên núi có tòa lâu đài cổ.
+> この町[まち]には、四百年前[よんひゃくねんまえ]に{建[た]てられた}{城[しろ]}があります。{城[しろ]}の近[ちか]くには、にぎやかな{商[しょう]店[てん]街[がい]}があります。休[やす]みの日[ひ]には、遠[とお]くからたくさんの人[ひと]が来[き]ます。わたしは、{城[しろ]}の上[うえ]から見[み]る町[まち]のけしきが大好[だいす]きです。
+= Thị trấn này có tòa lâu đài xây từ 400 năm trước. Gần đó là phố mua sắm nhộn nhịp. Ngày nghỉ, nhiều người từ xa đến. Con rất thích ngắm thị trấn từ trên lâu đài.
+? Lâu đài được xây cách đây bao lâu?|400 năm|100 năm|40 năm
+# Nhà kho bên biển
+倉|THƯƠNG|nhà kho|ソウ|くら|倉庫=そうこ=nhà kho;倉=くら=kho;米倉=こめぐら=kho gạo|{倉[そう]庫[こ]}に荷物[にもつ]を運[はこ]ぶ。|Chuyển hàng vào kho.
+側|TRẮC|phía, bên|ソク|がわ|右側=みぎがわ=bên phải;側面=そくめん=mặt bên;内側=うちがわ=bên trong|ろうかの{右[みぎ]側[がわ]}を歩[ある]く。|Đi bên phải hành lang.
+辺|BIÊN|vùng quanh, bờ|ヘン|あた(り)、べ|海辺=うみべ=bờ biển;辺り=あたり=quanh đây;周辺=しゅうへん=vùng xung quanh|{海[うみ]辺[べ]}で貝[かい]をひろう。|Nhặt vỏ sò bên bờ biển.
+> {海[うみ]辺[べ]}の道[みち]を歩[ある]くと、赤[あか]いれんがの{倉[そう]庫[こ]}が見[み]えてきます。昔[むかし]は、外国[がいこく]から来[き]た荷物[にもつ]を入[い]れていました。今[いま]は、{右[みぎ]側[がわ]}がレストラン、{左[ひだり]側[がわ]}が本屋[ほんや]になっています。夜[よる]は、{辺[あた]り}に明[あ]かりがついて、とてもきれいです。
+= Đi dọc bờ biển sẽ thấy nhà kho gạch đỏ. Ngày xưa nơi này chứa hàng từ nước ngoài. Bây giờ bên phải là nhà hàng, bên trái là hiệu sách. Ban đêm quanh đó lên đèn rất đẹp.
+? Bây giờ bên trái nhà kho là gì?|Hiệu sách|Nhà hàng|Bảo tàng
+# Ngày làm việc tốt
+参|THAM|tham gia, đi viếng|サン|まい(る)|参加=さんか=tham gia;お参り=おまいり=đi lễ;参る=まいる=đi, đến (khiêm nhường)|ごみ拾[ひろ]いに{参[さん]加[か]}する。|Tham gia nhặt rác.
+加|GIA|thêm vào|カ|くわ(える)、くわ(わる)|加える=くわえる=thêm vào;加わる=くわわる=gia nhập;追加=ついか=bổ sung|スープに塩[しお]を{加[くわ]える}。|Thêm muối vào súp.
+働|ĐỘNG|làm việc|ドウ|はたら(く)|働く=はたらく=làm việc;働き者=はたらきもの=người chăm làm;実働=じつどう=làm việc thực tế|母[はは]は病院[びょういん]で{働[はたら]いて}いる。|Mẹ làm việc ở bệnh viện.
+> 町[まち]の川[かわ]をきれいにする会[かい]に{参[さん]加[か]}しました。市役所[しやくしょ]で{働[はたら]く}人[ひと]や、近所[きんじょ]の人[ひと]が集[あつ]まりました。と中[ちゅう]から、中学生[ちゅうがくせい]も{加[くわ]わり}ました。二時間[にじかん]で、ごみぶくろが三十[さんじゅう]こもいっぱいになりました。川[かわ]は見[み]ちがえるほどきれいになりました。
+= Con tham gia buổi làm sạch con sông của thị trấn. Có người làm ở tòa thị chính và hàng xóm. Giữa chừng có thêm học sinh cấp hai. Trong hai tiếng, 30 túi rác đã đầy. Con sông sạch đến mức nhận không ra.
+? Có bao nhiêu túi rác?|30 túi|20 túi|3 túi
+# Tiếp tục đến cùng
+労|LAO|lao động, vất vả|ロウ||苦労=くろう=vất vả;労力=ろうりょく=công sức;心労=しんろう=lo nghĩ|{苦[く]労[ろう]}して作[つく]った作品[さくひん]。|Tác phẩm làm rất vất vả.
+続|TỤC|tiếp tục|ゾク|つづ(く)、つづ(ける)|続ける=つづける=tiếp tục;連続=れんぞく=liên tục;手続き=てつづき=thủ tục|毎日[まいにち]日記[にっき]を{続[つづ]ける}。|Viết nhật ký đều mỗi ngày.
+達|ĐẠT|đạt tới|タツ||達成=たっせい=đạt được;上達=じょうたつ=tiến bộ;友達=ともだち=bạn bè|目[もく]ひょうを{達[たっ]成[せい]}する。|Đạt được mục tiêu.
+> 「一年[いちねん]に本[ほん]を百[ひゃく]さつ読[よ]む。」これが、わたしの目[もく]ひょうでした。はじめは楽[たの]しかったけれど、いそがしい時[とき]は{苦[く]労[ろう]}しました。それでも、毎日[まいにち]ねる前[まえ]に読[よ]み{続[つづ]け}ました。そして、十二月[じゅうにがつ]に、とうとう{達[たっ]成[せい]}しました。{友[とも]達[だち]}もびっくりしていました。
+= "Một năm đọc 100 cuốn sách" là mục tiêu của con. Lúc đầu thì vui, nhưng khi bận thì khá vất vả. Dù vậy mỗi tối trước khi ngủ con đều đọc tiếp. Đến tháng mười hai con đã đạt được. Bạn bè cũng ngạc nhiên.
+? Bạn nhỏ đọc sách vào lúc nào?|Trước khi ngủ|Buổi sáng|Giờ ra chơi
+# Máy móc
+機|CƠ|máy, cơ hội|キ|はた|機会=きかい=cơ hội;機関車=きかんしゃ=đầu máy xe lửa;機転=きてん=nhanh trí|海外[かいがい]へ行[い]く{機[き]会[かい]}がある。|Có cơ hội ra nước ngoài.
+械|GIỚI|máy móc|カイ||機械=きかい=máy móc;器械=きかい=dụng cụ;機械化=きかいか=cơ giới hóa|工場[こうじょう]の{機[き]械[かい]}が動[うご]く。|Máy móc trong nhà máy chạy.
+改|CẢI|sửa đổi|カイ|あらた(める)、あらた(まる)|改める=あらためる=sửa đổi;改良=かいりょう=cải tiến;改正=かいせい=sửa đổi (luật)|悪[わる]い行[おこな]いを{改[あらた]める}。|Sửa đổi việc làm xấu.
+> 社会科[しゃかいか]の見学[けんがく]で、パン工場[こうじょう]に行[い]きました。大[おお]きな{機[き]械[かい]}が、一時間[いちじかん]に二千[にせん]このパンを作[つく]っていました。工場[こうじょう]の人[ひと]は、「もっとおいしくなるように、毎年[まいとし]作[つく]り方[かた]を{改[かい]良[りょう]}しています。」と話[はな]しました。いい勉強[べんきょう]の{機[き]会[かい]}になりました。
+= Trong chuyến tham quan môn xã hội, con đến nhà máy bánh mì. Máy lớn làm 2000 cái bánh mỗi giờ. Cô chú ở đó nói: "Mỗi năm chúng tôi đều cải tiến cách làm để bánh ngon hơn". Đó là một dịp học hỏi tốt.
+? Mỗi giờ máy làm được bao nhiêu bánh?|2000 cái|200 cái|1000 cái
+# Vật liệu
+材|TÀI|vật liệu|ザイ||材料=ざいりょう=nguyên liệu;木材=もくざい=gỗ;教材=きょうざい=giáo cụ|カレーの{材[ざい]料[りょう]}を買[か]う。|Mua nguyên liệu nấu cà ri.
+管|QUẢN|ống, quản lý|カン|くだ|水道管=すいどうかん=ống nước;管理=かんり=quản lý;管=くだ=cái ống|道路[どうろ]の下[した]に{水[すい]道[どう]管[かん]}が通[とお]る。|Ống nước chạy dưới lòng đường.
+積|TÍCH|chất lên, tích lũy|セキ|つ(む)、つ(もる)|積む=つむ=chất lên;積もる=つもる=đọng lại;面積=めんせき=diện tích|トラックに荷物[にもつ]を{積[つ]む}。|Chất hàng lên xe tải.
+> 家[いえ]の前[まえ]で、工事[こうじ]が始[はじ]まりました。大[おお]きなトラックが、{木[もく]材[ざい]}をたくさん{積[つ]んで}来[き]ました。はたらく人[ひと]たちは、地面[じめん]をほって、古[ふる]い{水[すい]道[どう]管[かん]}を新[あたら]しくしています。ぼくは、まどからずっと見[み]ていました。工事[こうじ]は来週[らいしゅう]終[お]わるそうです。
+= Công trình bắt đầu trước nhà con. Xe tải lớn chở rất nhiều gỗ đến. Các chú đào đất, thay ống nước cũ bằng ống mới. Con nhìn mãi từ cửa sổ. Nghe nói tuần sau sẽ xong.
+? Các chú thợ thay cái gì?|Ống nước|Cửa sổ|Xe tải
+# Bánh xe
+関|QUAN|liên quan, cửa ải|カン|せき、かか(わる)|関係=かんけい=quan hệ;関心=かんしん=quan tâm;関所=せきしょ=trạm gác|星[ほし]に{関[かん]心[しん]}を持[も]つ。|Quan tâm đến các vì sao.
+連|LIÊN|dẫn theo, liền|レン|つら(なる)、つ(れる)|連れる=つれる=dẫn theo;連休=れんきゅう=kỳ nghỉ dài;連なる=つらなる=nối dài|犬[いぬ]を{連[つ]れて}さん歩[ぽ]に行[い]く。|Dắt chó đi dạo.
+輪|LUÂN|bánh xe, vòng|リン|わ|車輪=しゃりん=bánh xe;輪=わ=vòng tròn;一輪車=いちりんしゃ=xe một bánh|{一[いち]輪[りん]車[しゃ]}に乗[の]る練習[れんしゅう]をする。|Tập đi xe một bánh.
+> 弟[おとうと]は乗[の]り物[もの]に{関[かん]心[しん]}があります。{連[れん]休[きゅう]}に、父[ちち]が鉄道[てつどう]の博物館[はくぶつかん]に{連[つ]れて}行[い]ってくれました。そこには、古[ふる]い機関車[きかんしゃ]がありました。{車[しゃ]輪[りん]}は、弟[おとうと]の体[からだ]より大[おお]きかったです。弟[おとうと]は、うれしくて何回[なんかい]も写真[しゃしん]をとりました。
+= Em trai con thích xe cộ. Kỳ nghỉ dài, bố dẫn đến bảo tàng đường sắt. Ở đó có đầu máy cổ, bánh xe còn to hơn người em. Em vui quá chụp ảnh mấy lần liền.
+? Cái gì to hơn người em trai?|Bánh xe|Tấm ảnh|Cửa bảo tàng
+# Lời hứa
+約|ƯỚC|hứa, khoảng|ヤク||約束=やくそく=lời hứa;予約=よやく=đặt trước;約=やく=khoảng chừng|駅[えき]まで{約[やく]}十分[じゅっぷん]かかる。|Đến ga mất khoảng 10 phút.
+束|THÚC|bó|ソク|たば|花束=はなたば=bó hoa;束ねる=たばねる=bó lại;結束=けっそく=đoàn kết|先生[せんせい]に{花[はな]束[たば]}をわたす。|Tặng cô giáo bó hoa.
+付|PHÓ|gắn vào|フ|つ(ける)、つ(く)|付ける=つける=gắn vào;受付=うけつけ=quầy tiếp tân;日付=ひづけ=ngày tháng|かばんに名[な]ふだを{付[つ]ける}。|Gắn thẻ tên vào cặp.
+> 母[はは]の日[ひ]に、妹[いもうと]と{約[やく]束[そく]}をして、二人[ふたり]でお金[かね]を出[だ]し合[あ]いました。花屋[はなや]で小[ちい]さな{花[はな]束[たば]}を買[か]い、手紙[てがみ]を{付[つ]け}ました。母[はは]は手紙[てがみ]を読[よ]んで、「今[いま]までで一番[いちばん]うれしいプレゼントよ。」と言[い]ってくれました。
+= Ngày của Mẹ, con và em gái hẹn nhau góp tiền. Hai chị em mua bó hoa nhỏ ở tiệm hoa rồi gắn thêm lá thư. Mẹ đọc thư và nói: "Đây là món quà mẹ vui nhất từ trước đến giờ".
+? Hai chị em gắn gì vào bó hoa?|Lá thư|Tấm ảnh|Cái chuông
+# In ấn
+印|ẤN|dấu, in|イン|しるし|印刷=いんさつ=in ấn;目印=めじるし=dấu mốc;矢印=やじるし=mũi tên|{矢[や]印[じるし]}の方[ほう]へ進[すす]む。|Đi theo hướng mũi tên.
+刷|LOÁT|in, chà|サツ|す(る)|刷る=する=in;印刷=いんさつ=in ấn;刷新=さっしん=đổi mới|版画[はんが]を五[ご]まい{刷[す]る}。|In năm tờ tranh khắc.
+録|LỤC|ghi chép|ロク||記録=きろく=ghi chép, kỷ lục;録音=ろくおん=ghi âm;録画=ろくが=ghi hình|五十[ごじゅう]メートル走[そう]の{記[き]録[ろく]}をはかる。|Đo thành tích chạy 50 mét.
+> 学級新聞[がっきゅうしんぶん]を作[つく]りました。まず、校長先生[こうちょうせんせい]のお話[はなし]を{録[ろく]音[おん]}して、ノートに{記[き]録[ろく]}しました。次[つぎ]に、記事[きじ]を書[か]いて、絵[え]を入[い]れました。さいごに、きれいに{印[いん]刷[さつ]}しました。{刷[す]り}上[あ]がった新聞[しんぶん]は、まだ少[すこ]しあたたかかったです。
+= Chúng con làm báo lớp. Trước hết ghi âm lời thầy hiệu trưởng và chép vào vở. Tiếp theo viết bài, thêm tranh. Cuối cùng in thật đẹp. Tờ báo vừa in xong vẫn còn hơi ấm.
+? Chúng em ghi âm lời của ai?|Thầy hiệu trưởng|Cô y tá|Bạn lớp trưởng
+# Bầu chọn
+票|PHIẾU|phiếu|ヒョウ||投票=とうひょう=bỏ phiếu;一票=いっぴょう=một phiếu;開票=かいひょう=kiểm phiếu|紙[かみ]に名前[なまえ]を書[か]いて{投[とう]票[ひょう]}する。|Viết tên vào giấy rồi bỏ phiếu.
+選|TUYỂN|chọn|セン|えら(ぶ)|選ぶ=えらぶ=chọn;選手=せんしゅ=tuyển thủ;当選=とうせん=trúng cử|すきな色[いろ]を{選[えら]ぶ}。|Chọn màu mình thích.
+挙|CỬ|giơ lên, cử hành|キョ|あ(げる)、あ(がる)|挙げる=あげる=giơ lên, nêu ra;選挙=せんきょ=bầu cử;挙手=きょしゅ=giơ tay|質問[しつもん]がある人[ひと]は手[て]を{挙[あ]げる}。|Ai có câu hỏi thì giơ tay.
+> 今日[きょう]は、児童会長[じどうかいちょう]の{選[せん]挙[きょ]}がありました。三人[さんにん]がえんぜつをしました。わたしは、「みんなが楽[たの]しい学校[がっこう]にします。」と言[い]った大川[おおかわ]さんを{選[えら]んで}、{投[とう]票[ひょう]}しました。大川[おおかわ]さんは百二十[ひゃくにじゅっ]{票[ぴょう]}をとって、会長[かいちょう]になりました。
+= Hôm nay bầu hội trưởng hội học sinh. Ba bạn lên phát biểu. Con chọn và bỏ phiếu cho Okawa, bạn nói "Mình sẽ làm trường học vui cho mọi người". Okawa được 120 phiếu và trở thành hội trưởng.
+? Okawa được bao nhiêu phiếu?|120 phiếu|112 phiếu|20 phiếu
+# Luật lệ
+官|QUAN|quan chức|カン||長官=ちょうかん=trưởng quan;器官=きかん=cơ quan cơ thể;官庁=かんちょう=cơ quan nhà nước|目[め]は物[もの]を見[み]る{器[き]官[かん]}だ。|Mắt là cơ quan để nhìn.
+法|PHÁP|luật, cách|ホウ||方法=ほうほう=phương pháp;作法=さほう=phép tắc;文法=ぶんぽう=ngữ pháp|いい{方[ほう]法[ほう]}を考[かんが]える。|Nghĩ ra cách hay.
+令|LỆNH|mệnh lệnh|レイ||命令=めいれい=mệnh lệnh;号令=ごうれい=hiệu lệnh;法令=ほうれい=pháp lệnh|先生[せんせい]の{号[ごう]令[れい]}でならぶ。|Xếp hàng theo hiệu lệnh của thầy.
+> 昔[むかし]、ある国[くに]の王様[おうさま]が、「毎日[まいにち]歌[うた]を歌[うた]え。」という{命[めい]令[れい]}を出[だ]しました。歌[うた]が苦手[にがて]な人[ひと]はこまりました。一人[ひとり]の{長[ちょう]官[かん]}が、「心[こころ]の中[なか]で歌[うた]えばいい。」と、うまい{方[ほう]法[ほう]}を考[かんが]えました。人々[ひとびと]は、ほっとしました。
+= Ngày xưa, vua một nước ra lệnh "Mỗi ngày phải hát". Người hát dở rất khổ. Một vị quan nghĩ ra cách hay: "Chỉ cần hát trong lòng". Mọi người thở phào.
+? Vị quan nghĩ ra cách gì?|Hát trong lòng|Trốn đi|Mời ca sĩ
+# Quan sát côn trùng
+観|QUAN|ngắm, quan sát|カン||観光=かんこう=tham quan;観客=かんきゃく=khán giả;外観=がいかん=vẻ ngoài|京都[きょうと]を{観[かん]光[こう]}する。|Tham quan Kyoto.
+察|SÁT|xem xét|サツ||観察=かんさつ=quan sát;考察=こうさつ=khảo sát, suy xét;察する=さっする=đoán biết|ありの動[うご]きを{観[かん]察[さつ]}する。|Quan sát chuyển động của kiến.
+害|HẠI|có hại|ガイ||害虫=がいちゅう=côn trùng có hại;水害=すいがい=lũ lụt;害する=がいする=gây hại|てんとう虫[むし]が{害[がい]虫[ちゅう]}を食[た]べる。|Bọ rùa ăn côn trùng có hại.
+> 学校[がっこう]の畑[はたけ]で、虫[むし]を{観[かん]察[さつ]}しました。キャベツの葉[は]に、小[ちい]さなあながたくさんありました。葉[は]を食[た]べる{害[がい]虫[ちゅう]}がいたのです。近[ちか]くには、てんとう虫[むし]もいました。てんとう虫[むし]は、野菜[やさい]に{害[がい]}をあたえる虫[むし]を食[た]べてくれます。小[ちい]さな助[たす]け手[て]です。
+= Ở vườn trường, con quan sát côn trùng. Lá bắp cải có nhiều lỗ nhỏ vì sâu hại ăn lá. Gần đó có bọ rùa. Bọ rùa ăn những con vật gây hại cho rau. Đó là người giúp việc tí hon.
+? Con vật nào giúp bảo vệ rau?|Bọ rùa|Kiến|Bướm
+## Số đo và phân loại
+# Cao và thấp
+位|VỊ|vị trí, hạng|イ|くらい|一位=いちい=hạng nhất;位置=いち=vị trí;位=くらい=địa vị, hàng (số)|マラソンで{一[いち]位[い]}になる。|Về nhất cuộc chạy marathon.
+低|ĐÊ|thấp|テイ|ひく(い)|低い=ひくい=thấp;最低=さいてい=thấp nhất;高低=こうてい=cao thấp|弟[おとうと]はわたしより背[せ]が{低[ひく]い}。|Em trai thấp hơn con.
+底|ĐỂ|đáy|テイ|そこ|底=そこ=đáy;海底=かいてい=đáy biển;谷底=たにぞこ=đáy thung lũng|池[いけ]の{底[そこ]}に石[いし]がしずむ。|Hòn đá chìm xuống đáy ao.
+> 日本[にほん]で一番[いちばん]高[たか]い山[やま]は富士山[ふじさん]です。では、{二[に]位[い]}はどこでしょう。答[こた]えは北岳[きただけ]です。{低[ひく]い}山[やま]にも、いい所[ところ]がたくさんあります。海[うみ]の中[なか]にも山[やま]があります。{海[かい]底[てい]}の山[やま]の中[なか]には、富士山[ふじさん]より高[たか]いものもあるそうです。
+= Núi cao nhất Nhật Bản là Phú Sĩ. Vậy hạng hai là núi nào? Đáp án là Kitadake. Núi thấp cũng có nhiều điểm hay. Dưới biển cũng có núi. Nghe nói có ngọn núi dưới đáy biển còn cao hơn Phú Sĩ.
+? Núi cao thứ hai ở Nhật là núi nào?|Kitadake|Phú Sĩ|Núi dưới biển
+# Số thật lớn
+億|ỨC|trăm triệu|オク||一億=いちおく=một trăm triệu;億万=おくまん=con số rất lớn;数億=すうおく=vài trăm triệu|日本[にほん]の人口[じんこう]は{一[いち]億[おく]}人[にん]より多[おお]い。|Dân số Nhật hơn một trăm triệu người.
+兆|TRIỆU|nghìn tỷ, điềm|チョウ|きざ(し)|一兆=いっちょう=một nghìn tỷ;前兆=ぜんちょう=điềm báo;兆し=きざし=dấu hiệu|{一[いっ]兆[ちょう]}は一億[いちおく]の一万倍[いちまんばい]だ。|Một nghìn tỷ gấp một vạn lần một trăm triệu.
+極|CỰC|tột cùng, cực|キョク、ゴク|きわ(める)、きわ(まる)|北極=ほっきょく=Bắc Cực;南極=なんきょく=Nam Cực;極上=ごくじょう=thượng hạng|ペンギンは{南[なん]極[きょく]}にすんでいる。|Chim cánh cụt sống ở Nam Cực.
+> 算数[さんすう]で大[おお]きな数[かず]を習[なら]いました。一万[いちまん]の一万倍[いちまんばい]が{一[いち]億[おく]}です。{一[いち]億[おく]}の一万倍[いちまんばい]が{一[いっ]兆[ちょう]}です。先生[せんせい]は、「{南[なん]極[きょく]}の氷[こおり]は、もっと大[おお]きな数[かず]で重[おも]さを表[あらわ]します。」と話[はな]しました。数[かず]の世界[せかい]は、とても広[ひろ]いです。
+= Trong giờ toán, con học số lớn. Một vạn lần một vạn là một trăm triệu. Một vạn lần của nó là một nghìn tỷ. Thầy nói: "Khối lượng băng ở Nam Cực phải viết bằng số lớn hơn nữa". Thế giới của các con số rộng thật.
+? Thầy nói về băng ở đâu?|Nam Cực|Bắc Cực|Núi Phú Sĩ
+# Hình tròn
+径|KÍNH|đường kính, lối nhỏ|ケイ||直径=ちょっけい=đường kính;半径=はんけい=bán kính;口径=こうけい=cỡ miệng, khẩu độ|円[えん]の{半[はん]径[けい]}をはかる。|Đo bán kính hình tròn.
+周|CHU|xung quanh|シュウ|まわ(り)|周り=まわり=xung quanh;一周=いっしゅう=một vòng;周辺=しゅうへん=vùng xung quanh|池[いけ]の{周[まわ]り}を走[はし]る。|Chạy quanh ao.
+差|SAI|chênh lệch, đưa ra|サ|さ(す)|差=さ=chênh lệch;時差=じさ=chênh lệch múi giờ;差し出す=さしだす=chìa ra|兄[あに]とは三[みっ]つ年[とし]の{差[さ]}がある。|Con và anh chênh nhau ba tuổi.
+> 公園[こうえん]の丸[まる]い池[いけ]の{直[ちょっ]径[けい]}は、五十[ごじゅう]メートルです。{周[まわ]り}の道[みち]を{一[いっ]周[しゅう]}すると、百六十[ひゃくろくじゅう]メートルくらいあります。姉[あね]とわたしは、どちらが早[はや]く{一[いっ]周[しゅう]}できるか、きょう走[そう]しました。{差[さ]}は、たったの一秒[いちびょう]でした。
+= Cái ao tròn ở công viên có đường kính 50 mét. Đi một vòng đường quanh ao khoảng 160 mét. Chị và con thi xem ai chạy một vòng nhanh hơn. Chỉ chênh nhau đúng một giây.
+? Hai chị em chênh nhau bao nhiêu giây?|1 giây|5 giây|10 giây
+# Các loại
+各|CÁC|mỗi, các|カク|おのおの|各自=かくじ=mỗi người;各地=かくち=các nơi;各国=かっこく=các nước|おべんとうは{各[かく]自[じ]}で持[も]って来[く]る。|Mỗi người tự mang cơm hộp.
+別|BIỆT|khác, chia tay|ベツ|わか(れる)|別れる=わかれる=chia tay;特別=とくべつ=đặc biệt;区別=くべつ=phân biệt|駅[えき]で友達[ともだち]と{別[わか]れる}。|Chia tay bạn ở ga.
+類|LOẠI|loại|ルイ|たぐ(い)|種類=しゅるい=chủng loại;分類=ぶんるい=phân loại;人類=じんるい=nhân loại|本[ほん]を{分[ぶん]類[るい]}してならべる。|Phân loại sách rồi xếp.
+> 図書室[としょしつ]の本[ほん]は、{種[しゅ]類[るい]}ごとに{分[ぶん]類[るい]}されています。物語[ものがたり]と図[ず]かんは、{別[べつ]}のたなにあります。今日[きょう]は、{各[かく]自[じ]}がすきな本[ほん]を一[いっ]さつ選[えら]んで、みんなにしょうかいしました。わたしは、世界[せかい]{各[かっ]国[こく]}の食[た]べ物[もの]の本[ほん]を選[えら]びました。
+= Sách trong thư viện được phân theo loại. Truyện và sách bách khoa ở kệ khác nhau. Hôm nay mỗi bạn chọn một cuốn mình thích để giới thiệu. Con chọn sách về món ăn các nước trên thế giới.
+? Bạn nhỏ chọn sách về gì?|Món ăn các nước|Động vật|Tàu hỏa
+# Điều cần thiết
+以|DĨ|lấy làm mốc|イ||以上=いじょう=trở lên;以下=いか=trở xuống;以外=いがい=ngoài ra|八十点[はちじゅってん]{以[い]上[じょう]}で合[ごう]かくだ。|Từ 80 điểm trở lên là đậu.
+要|YẾU|cần, chính|ヨウ|い(る)、かなめ|必要=ひつよう=cần thiết;要点=ようてん=ý chính;要る=いる=cần|旅行[りょこう]に{必[ひつ]要[よう]}な物[もの]を集[あつ]める。|Chuẩn bị những thứ cần cho chuyến đi.
+副|PHÓ|phụ, phó|フク||副会長=ふくかいちょう=hội phó;副食=ふくしょく=món ăn kèm;副業=ふくぎょう=nghề phụ|姉[あね]は{副[ふく]会[かい]長[ちょう]}に選[えら]ばれた。|Chị con được bầu làm hội phó.
+> わたしは、図書[としょ]クラブの{副[ふく]部[ぶ]長[ちょう]}です。クラブには、四年生[よねんせい]{以[い]上[じょう]}の人[ひと]が入[はい]れます。来週[らいしゅう]、小[ちい]さい子[こ]に絵本[えほん]を読[よ]む会[かい]があります。{必[ひつ]要[よう]}な物[もの]は、絵本[えほん]三[さん]さつと、小[ちい]さなランプです。今日[きょう]は、その用意[ようい]をしました。
+= Con là phó câu lạc bộ sách. Từ lớp 4 trở lên được tham gia. Tuần sau có buổi đọc truyện tranh cho các em nhỏ. Cần ba cuốn truyện và một chiếc đèn nhỏ. Hôm nay chúng con chuẩn bị những thứ đó.
+? Từ lớp mấy được vào câu lạc bộ?|Lớp 4|Lớp 3|Lớp 5
+# Ở nhà ga
+標|TIÊU|dấu, mốc|ヒョウ||目標=もくひょう=mục tiêu;標高=ひょうこう=độ cao so với mực nước biển;標本=ひょうほん=tiêu bản|今年[ことし]の{目[もく]標[ひょう]}を書[か]く。|Viết mục tiêu năm nay.
+札|TRÁT|thẻ, tiền giấy|サツ|ふだ|名札=なふだ=thẻ tên;改札口=かいさつぐち=cửa soát vé;千円札=せんえんさつ=tờ 1000 yên|むねに{名[な]札[ふだ]}を付[つ]ける。|Đeo thẻ tên trên ngực.
+無|VÔ|không có|ム、ブ|な(い)|無い=ない=không có;無理=むり=quá sức;無事=ぶじ=bình an|{無[ぶ]事[じ]}に家[いえ]に帰[かえ]る。|Về nhà bình an.
+> 一人[ひとり]で、おばあさんの家[いえ]まで電車[でんしゃ]に乗[の]りました。{改[かい]札[さつ]口[ぐち]}で、駅員[えきいん]さんに道[みち]を聞[き]きました。その駅[えき]は、{標[ひょう]高[こう]}千[せん]メートルの高[たか]い所[ところ]にあります。おばあさんが待[ま]っていて、「{無[ぶ]事[じ]}に着[つ]いて良[よ]かった。」とよろこんでくれました。
+= Con đi tàu một mình đến nhà bà. Ở cửa soát vé, con hỏi đường chú nhân viên. Nhà ga ấy ở độ cao 1000 mét. Bà đứng đợi và mừng: "Cháu đến nơi bình an là tốt rồi".
+? Bạn nhỏ hỏi đường ai?|Nhân viên nhà ga|Bà|Một bạn học
+# Cứng và tan
+固|CỐ|cứng, chắc|コ|かた(い)、かた(める)、かた(まる)|固い=かたい=cứng;固める=かためる=làm cứng lại;固定=こてい=cố định|{固[かた]い}ふたをあける。|Mở cái nắp chặt cứng.
+散|TÁN|rải, tan|サン|ち(る)、ち(らす)、ち(らかる)|散る=ちる=rơi rụng;散歩=さんぽ=đi dạo;散らかる=ちらかる=bừa bộn|風[かぜ]でさくらの花[はな]が{散[ち]る}。|Hoa anh đào rụng vì gió.
+完|HOÀN|trọn vẹn|カン||完成=かんせい=hoàn thành;完全=かんぜん=hoàn toàn;完走=かんそう=chạy hết chặng|プラモデルが{完[かん]成[せい]}した。|Mô hình đã hoàn thành.
+> 雪[ゆき]の日[ひ]、弟[おとうと]と大[おお]きな雪[ゆき]だるまを作[つく]りました。雪[ゆき]を手[て]で{固[かた]めて}、ころがしました。二時間後[にじかんご]に{完[かん]成[せい]}しました。{散[さん]歩[ぽ]}をしていた人[ひと]たちが、「すごいね。」と言[い]ってくれました。次[つぎ]の日[ひ]には、とけて小[ちい]さくなっていました。
+= Ngày tuyết rơi, con và em trai làm người tuyết lớn. Hai anh em dùng tay nén tuyết rồi lăn. Hai tiếng sau thì hoàn thành. Những người đi dạo khen "Giỏi quá". Hôm sau, người tuyết tan nhỏ lại.
+? Mất bao lâu để làm xong?|Hai tiếng|Một ngày|Mười phút

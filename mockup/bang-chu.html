@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanji">
+<title>Bảng chữ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="chung.js"></script>
+<script>
+let i = 0;
+shell('bang-chu', `<div class="wrap"><div><h1>Bảng chữ Kanji lớp 1</h1><p class="mut">Con đã học ${learned} trên 80 chữ. Thanh vàng đầy là đã nhớ chắc.</p></div>${CHAPTERS.map(([t, , , ls]) => `<section><h2 style="margin-bottom:0.75rem">${t}</h2><div class="chars">${[...ls.map(l => l[1]).join('')].map(c => { const on = i++ < learned, p = on ? '千石草'.includes(c) ? 30 : Math.max(40, 100 - i * 2) : 0; return `<div class="ch ${on ? '' : 'off'}" lang="ja">${c}<div class="bar"><i style="--p:${p}%"></i></div></div>`; }).join('')}</div></section>`).join('')}</div>`);
+</script>
+</body>
+</html>

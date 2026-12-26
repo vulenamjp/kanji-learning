@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Góc bố mẹ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Klee+One:wght@600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#24203a}
+a{color:#24203a;text-decoration:none}a:hover{color:#cf2e1c}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:4px solid #1a5fc4;outline-offset:3px}
+</style>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div id="screen"></div>
+<template id="tpl">
+<div style="width:1180px;height:820px;box-sizing:border-box;overflow:hidden;font-family:Nunito,sans-serif;font-weight:700;font-size:18px;line-height:1.4;color:#24203a;background:#fff;padding:26px 36px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h1 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:42px;line-height:1.05;margin:0">Góc bố mẹ</h1><nav aria-label="Chính" style="display:flex;gap:6px"><a href="index.html" style="padding:11px 22px;border-radius:14px;color:#24203a">Hôm nay</a><a href="the-dong-dau.html" style="padding:11px 22px;border-radius:14px;color:#24203a">Thẻ đóng dấu</a><a href="bo-me.html" style="padding:11px 22px;border-radius:14px;background:#24203a;color:#fff">Bố mẹ</a></nav></div>
+<div style="flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px">
+<section style="background:#f5f2e8;border-radius:26px;padding:26px 28px;display:flex;flex-direction:column;gap:20px">
+<h2 style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:0">Mục tiêu học</h2>
+<div style="display:flex;align-items:center;justify-content:space-between"><span>Số bài mới mỗi ngày</span><div style="display:flex;align-items:center;gap:16px"><button onClick="{{ less }}" aria-label="Giảm số bài" style="width:52px;height:52px;border:0;border-radius:14px;background:#ffd02e;font-size:28px;line-height:1">−</button><span style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1;width:28px;text-align:center">{{ per }}</span><button onClick="{{ more }}" aria-label="Tăng số bài" style="width:52px;height:52px;border:0;border-radius:14px;background:#ffd02e;font-size:28px;line-height:1">+</button></div></div>
+<div><p style="margin:0 0 10px">Ngày học trong tuần</p><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px"><sc-for list="{{ days }}" as="d" hint-placeholder-count="7"><button onClick="{{ d.flip }}" aria-pressed="{{ d.on }}" style="height:52px;padding:0;border:0;border-radius:14px;background:{{ d.bg }};color:{{ d.fg }}">{{ d.label }}</button></sc-for></div></div>
+<div style="background:#ffd02e;border-radius:20px;padding:18px 22px"><p style="margin:0">Dự kiến học xong khóa</p><div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:36px;line-height:1.15">{{ finish }}</div><p style="margin:2px 0 0;font-size:16px">Còn 16 bài, tính từ thứ Sáu 15/1</p></div>
+<div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;justify-content:space-between;gap:16px"><span>Khi lỡ một ngày</span><span style="color:#5f5a73">Học bù thêm 1 bài mỗi ngày</span></div><div style="display:flex;justify-content:space-between;gap:16px"><span>Khi xong bài hôm nay</span><span style="color:#5f5a73">Chỉ ôn tập, mai học bài mới</span></div></div>
+<div style="margin-top:auto"><label for="gift" style="display:block;margin-bottom:8px">Phần thưởng khi đạt mục tiêu</label><input id="gift" value="Đi thủy cung" style="width:100%;box-sizing:border-box;height:54px;border:2px solid #8d8798;border-radius:14px;padding:0 18px;font:inherit;color:#24203a;background:#fff"></div>
+</section>
+<section style="display:flex;flex-direction:column;gap:26px">
+<div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:0">Khóa học</h2><button style="border:0;border-radius:14px;padding:12px 22px;background:#24203a;color:#fff">Thêm khóa từ file</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:2px solid #e4dfd0"><div><div style="font-weight:800">Kanji lớp 1</div><div style="font-size:16px;color:#5f5a73">80 chữ, 26 bài, đã học 10 bài</div></div><span style="color:#1a5fc4">Đang học</span></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:2px solid #e4dfd0"><div><div style="font-weight:800">Toán lớp 2: Cộng trừ có nhớ</div><div style="font-size:16px;color:#5f5a73">18 bài, thêm từ file</div></div><button style="border:2px solid #24203a;background:#fff;border-radius:14px;padding:9px 18px">Chọn học</button></div>
+<p style="margin:10px 0 0;font-size:16px;color:#5f5a73">Nhận file JSON hoặc bảng tính CSV gồm bài, chữ, cách đọc, nghĩa.</p></div>
+<div><h2 style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:26px;line-height:1.2;margin:0 0 14px">Chữ con hay nhầm</h2><div style="display:flex;flex-direction:column;gap:12px"><div style="display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:12px;align-items:center;font-size:16px"><span lang="ja" style="font-family:'Klee One','YuKyokasho','Hiragino Maru Gothic ProN',serif;font-weight:600;font-size:30px;line-height:1">千</span><div style="height:14px;border-radius:7px;background:#f0ecdf"><div style="width:50%;height:14px;border-radius:7px;background:#cf2e1c"></div></div><span>sai 4/8</span></div><div style="display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:12px;align-items:center;font-size:16px"><span lang="ja" style="font-family:'Klee One','YuKyokasho','Hiragino Maru Gothic ProN',serif;font-weight:600;font-size:30px;line-height:1">石</span><div style="height:14px;border-radius:7px;background:#f0ecdf"><div style="width:43%;height:14px;border-radius:7px;background:#cf2e1c"></div></div><span>sai 3/7</span></div><div style="display:grid;grid-template-columns:44px minmax(0,1fr) 78px;gap:12px;align-items:center;font-size:16px"><span lang="ja" style="font-family:'Klee One','YuKyokasho','Hiragino Maru Gothic ProN',serif;font-weight:600;font-size:30px;line-height:1">草</span><div style="height:14px;border-radius:7px;background:#f0ecdf"><div style="width:33%;height:14px;border-radius:7px;background:#cf2e1c"></div></div><span>sai 2/6</span></div></div></div>
+<div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:2px solid #e4dfd0;padding-top:16px"><span style="font-size:16px;color:#5f5a73">Dữ liệu chỉ nằm trên iPad này.</span><button style="border:2px solid #24203a;background:#fff;border-radius:14px;padding:10px 20px">Lưu bản sao</button></div>
+</section></div></div>
+</template>
+<script>
+class Page extends Screen {
+state = { per: 1, on: [true, true, true, true, true, true, false] };
+renderVals() {
+const { per, on } = this.state;
+const names = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const count = on.filter(Boolean).length;
+const days = names.map((label, i) => ({ label, on: on[i], bg: on[i] ? '#24203a' : '#ffffff', fg: on[i] ? '#ffffff' : '#24203a',
+flip: () => { if (on[i] && count === 1) return; this.setState({ on: on.map((v, j) => j === i ? !v : v) }); } }));
+const d = new Date(2027, 0, 14, 12); let left = 16;
+while (left > 0) { d.setDate(d.getDate() + 1); if (on[(d.getDay() + 6) % 7]) left -= per; }
+const finish = names[(d.getDay() + 6) % 7].replace('T', 'Thứ ').replace('CN', 'Chủ nhật') + ', ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear();
+return { per, days, finish, less: () => this.setState({ per: Math.max(1, per - 1) }), more: () => this.setState({ per: Math.min(4, per + 1) }) };
+}
+}
+new Page().draw();
+</script>
+</body>
+</html>

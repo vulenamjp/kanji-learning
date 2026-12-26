@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Câu hỏi chọn nghĩa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Klee+One:wght@600&family=Nunito:wght@500;700;800&display=swap">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#24203a}
+a{color:#24203a;text-decoration:none}a:hover{color:#cf2e1c}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:4px solid #1a5fc4;outline-offset:3px}
+</style>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div id="screen"></div>
+<template id="tpl">
+<div style="width:1180px;height:820px;box-sizing:border-box;overflow:hidden;font-family:Nunito,sans-serif;font-weight:700;font-size:18px;line-height:1.4;color:#24203a;background:#ffd02e;padding:28px 40px 0;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;align-items:center;gap:22px"><a href="index.html" aria-label="Thoát bài học" style="display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#fff"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke="#24203a" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<div role="progressbar" aria-label="Tiến độ bài học" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="flex:1;height:20px;border-radius:10px;background:#fff"><div style="width:70%;height:20px;border-radius:10px;background:#cf2e1c"></div></div><span>13 / 18</span></header>
+<h1 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:42px;line-height:1.05;margin:0;text-align:center">Chữ này nghĩa là gì?</h1>
+<div style="flex:1;display:grid;grid-template-columns:360px minmax(0,1fr);gap:40px;align-items:center;padding:0 60px">
+<div lang="ja" style="font-family:'Klee One','YuKyokasho','Hiragino Maru Gothic ProN',serif;font-weight:600;height:360px;border-radius:32px;background:#fff;display:grid;place-items:center;box-sizing:border-box;padding-bottom:52px;font-size:230px;line-height:1">雨</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="height:172px;border:0;border-radius:26px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:32px;line-height:1.15;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sc-for>
+</div></div>
+<div style="margin:0 -40px;height:132px;box-sizing:border-box;padding:0 100px;display:flex;align-items:center;justify-content:space-between;background:{{ barBg }};color:{{ barFg }}">
+<div><div style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;line-height:1.2">{{ head }}</div><div style="font-size:19px">{{ note }}</div></div>
+<sc-if value="{{ answered }}" hint-placeholder-val="{{ true }}"><a href="xong-ngay.html" style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:22px;background:#fff;color:#24203a;border-radius:16px;padding:14px 44px">Tiếp tục</a></sc-if>
+</div></div>
+</template>
+<script>
+class Page extends Screen {
+state = { picked: 1 };
+renderVals() {
+const p = this.state.picked, right = 1;
+const options = ['Bầu trời', 'Mưa', 'Nước', 'Chiều tối'].map((label, i) => {
+const good = p !== null && i === right, bad = p === i && i !== right;
+return { label, on: p === i, bg: good ? '#1a5fc4' : bad ? '#24203a' : '#ffffff', fg: good || bad ? '#ffffff' : '#24203a', pick: () => this.setState({ picked: i }) };
+});
+const answered = p !== null, ok = p === right;
+return { options, answered, barBg: !answered ? '#ffffff' : ok ? '#1a5fc4' : '#24203a', barFg: answered ? '#ffffff' : '#24203a',
+head: !answered ? 'Con chọn một đáp án nhé' : ok ? 'Đúng rồi!' : 'Chưa đúng, là "Mưa" nhé',
+note: !answered ? 'Chạm vào ô để trả lời' : ok ? '雨 đọc là あめ, nghĩa là mưa.' : 'Câu này sẽ quay lại ở cuối bài để con thử lần nữa.' };
+}
+}
+new Page().draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanji">
+<title>Học</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="chung.js"></script>
+<script>
+const jobs = done - 7; // số việc đã xong hôm nay, trên 3
+const quest = (icon, color, t, a, b) => `<div class="quest"><span style="color:${color}">${icon}</span><div><div>${t}</div><div class="row" style="margin-top:.35rem"><div class="bar" style="flex:1"><i style="--p:${a / b * 100}%"></i></div><span class="small mut">${a}/${b}</span></div></div></div>`;
+const quests = `<h2>Nhiệm vụ hôm nay</h2>${quest(I.sao(34), '#58cc02', 'Ôn 12 chữ cũ', 12, 12)}${quest(I.set(), '', 'Học bài 9: Bầu trời', +(done > 8), 1)}${quest(I.lua(34), '', 'Bài 10, học bù thứ Ba', +xongNgay, 1)}`;
+const goal = `<h2>Mục tiêu</h2><div class="row" style="margin-top:.6rem">${daruma(84)}<div style="flex:1"><p>80 chữ lớp 1</p><div class="bar" style="margin:.4rem 0 .3rem"><i style="--p:${learned / .8}%;background:#58cc02"></i></div><p class="small mut">${learned}/80, trước 2/2</p></div></div>`;
+const wave = [0, -3, -4.6, -3, 0, 3, 4.6, 3]; // rem
+let n = 0;
+const path = CHAPTERS.map(([name, c, d, ls], u) => `<section class="unit" style="--c:${c};--d:${d}"><header class="ban"><div><h2>Chương ${u + 1}: ${name}</h2></div></header><div class="path">${
+  [...ls, ['Ôn cả chương', '']].map(([t, k], i) => {
+    n++;
+    const st = n <= done ? 'done' : n === done + 1 ? 'now' : 'lock', wait = st === 'now' && xongNgay, icon = !k ? I.cup() : st === 'done' ? I.tick() : st === 'now' && !wait ? I.sao(38) : I.khoa();
+    return `<div class="stop ${st === 'now' ? 'now' : ''}" style="left:${wave[i % 8]}rem">${st === 'now' ? `<div class="tip">${xongNgay ? 'Mai mở' : 'Bắt đầu'}</div>` : ''}<button class="node ${st === 'lock' || wait ? 'lock' : ''}" aria-label="Bài ${n}: ${t}" data-n="${n}" data-t="${t}" data-k="${k}" data-st="${wait ? 'wait' : st}">${icon}</button></div>`;
+  }).join('')}${u < 3 ? `<div class="mas" style="top:${u === 1 ? 14 : 8}rem">${daruma(96)}</div>` : ''}</div></section>`).join('');
+shell('index', `<div class="home"><div>${path}</div><aside class="rail"><div class="card">${quests}</div><div class="card">${goal}</div></aside></div>`,
+  `<button class="today"><span>Hôm nay</span><span class="bar"><i style="--p:${jobs / 3 * 100}%"></i></span><span class="mut">${jobs}/3 việc</span></button>`);
+$('.today').onclick = () => sheet(`<div>${quests}</div><div class="card">${goal}</div><button class="btn" data-x>Đóng</button>`);
+$$('.node').forEach(b => b.onclick = () => {
+  const { n, t, k, st } = b.dataset;
+  sheet(`<div style="text-align:center"><p class="mut">Bài ${n}</p><h1>${t}</h1>${k ? `<p lang="ja" style="font-size:2.6rem;letter-spacing:.3em;margin:.4rem -.3em 0 0">${k}</p>` : ''}${st === 'wait' ? '<p class="mut" style="margin-top:.6rem">Con xong hết việc hôm nay rồi. Mai học bài này nhé.</p>' : st === 'lock' ? '<p class="mut" style="margin-top:.6rem">Học xong các bài trước để mở khóa.</p>' : ''}</div>${st === 'wait' ? '<a class="btn" href="bai-hoc.html#on">Ôn thêm</a>' : st === 'lock' ? '<button class="btn line" data-x>Đã hiểu</button>' : `<a class="btn" href="bai-hoc.html#${st === 'done' ? 'on' : n}">${st === 'done' ? 'Ôn lại' : 'Bắt đầu +15 KN'}</a>`}`);
+});
+const sc = $('.scroll'), go = () => { sc.scrollTop += $('.now').getBoundingClientRect().top - innerHeight * .48; };
+go(); document.fonts?.ready.then(go);
+</script>
+</body>
+</html>

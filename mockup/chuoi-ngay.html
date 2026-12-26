@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanji">
+<title>Chuỗi ngày học</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="chung.js"></script>
+<script>
+const x = location.hash === '#xong', on = new Set([4, 5, 6, 7, 8, 9, 11, 13, ...(x ? [14] : [])]), keep = [10, 12];
+const lit = d => on.has(d) || keep.includes(d);
+const cells = Array.from({ length: 31 }, (_, i) => { const d = i + 1, col = (d + 3) % 7;
+  const cls = lit(d) ? [keep.includes(d) ? 'f' : 'd', (!lit(d - 1) || !col) && 'l', (!lit(d + 1) || col === 6) && 'r'] : [];
+  return `<b class="${[...cls, d === 14 && 't'].filter(Boolean).join(' ')}">${d}</b>`; }).join('');
+shell('chuoi-ngay', `<div class="wrap"><div class="hero"><div><strong>${on.size}</strong><h1>ngày học liên tiếp${x ? '!' : ''}</h1><p>${x ? 'Con đã xong hết bài hôm nay. Mai gặp lại nhé!' : 'Học xong bài hôm nay để thành 9 ngày.'}</p></div>${x ? daruma(112) : I.lua(104)}</div>
+<div class="two"><section class="card"><h2 style="margin-bottom:0.875rem">Tháng 1, 2027</h2><div class="cal">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(d => `<span class="mut small">${d}</span>`).join('')}${'<b></b>'.repeat(4)}${cells}</div><p class="small mut" style="margin-top:0.875rem">Cam là ngày đã học. Xanh là ngày nghỉ hoặc ngày được giữ chuỗi.</p></section>
+<div class="col"><section class="card"><h2>Còn 1 lượt giữ chuỗi</h2><p class="mut" style="margin-top:0.375rem">Lỡ một ngày thì app tự dùng một lượt. Học đủ 7 ngày liền được thêm một lượt.</p></section><section class="card"><h2>Phần thưởng</h2><div style="display:flex;align-items:center;gap:0.875rem;margin-top:0.5rem">${daruma(84, 'vui', true)}<p class="mut">Đi thủy cung khi học hết 80 chữ và Daruma đủ hai mắt.</p></div></section>${x ? '<a class="btn" href="index.html#xong">Về trang học</a>' : '<a class="btn" href="bai-hoc.html#${done + 1}">Học bài hôm nay</a>'}</div></div></div>`);
+</script>
+</body>
+</html>

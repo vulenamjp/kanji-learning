@@ -1,0 +1,116 @@
+街|夜[よる]の_は、店[みせ]の明[あ]かりでとてもにぎやかだ。|Khu phố ban đêm nhộn nhịp trong ánh đèn cửa hàng.
+街角|_を曲[ま]がると、パン屋[や]がある。|Rẽ ở góc phố thì có tiệm bánh mì.
+建物|駅[えき]の前[まえ]に、十[じゅっ]かい建[だ]ての高[たか]い_がある。|Trước ga có tòa nhà cao 10 tầng.
+建国|二月十一日[にがつじゅういちにち]は、_記念[きねん]の日[ひ]だ。|Ngày 11 tháng 2 là ngày kỷ niệm lập quốc.
+城下町|しろのまわりにできた町[まち]を、_という。|Thị trấn hình thành quanh lâu đài gọi là phố dưới chân thành.
+古城|とのさまがいなくなった_が、山[やま]の上[うえ]に今[いま]ものこる。|Tòa thành cổ không còn lãnh chúa vẫn đứng trên núi đến nay.
+倉|むかしの農家[のうか]は、_に米[こめ]をしまった。|Nhà nông ngày xưa cất gạo trong kho.
+米倉|秋[あき]にとれた米[こめ]で、_がいっぱいになる。|Kho gạo đầy ắp lúa thu hoạch mùa thu.
+側面|箱[はこ]の_に、名前[なまえ]を書[か]いた紙[かみ]をはる。|Dán giấy ghi tên lên mặt bên của hộp.
+内側|白[しろ]い線[せん]の_に下[さ]がって、電車[でんしゃ]を待[ま]つ。|Lùi vào bên trong vạch trắng để đợi tàu.
+辺り|日[ひ]がしずんで、_が暗[くら]くなる。|Mặt trời lặn, quanh đây tối dần.
+周辺|学校[がっこう]の_には、公園[こうえん]がたくさんある。|Vùng xung quanh trường có nhiều công viên.
+お参り|お正月[しょうがつ]に、家族[かぞく]で神社[じんじゃ]に_する。|Dịp Tết, cả nhà đi lễ ở đền.
+参る|「すぐにそちらへ_ので、お待[ま]ちください。」|"Tôi sẽ đến chỗ anh ngay, xin đợi cho ạ."
+加わる|新[あたら]しい友[とも]だちが、ぼくたちのチームに_。|Người bạn mới gia nhập đội của tụi mình.
+追加|ラーメンに、たまごを一[ひと]つ_する。|Gọi bổ sung một quả trứng cho tô mì.
+働く|父[ちち]は、毎日[まいにち]工場[こうじょう]で_。|Bố làm việc ở nhà máy mỗi ngày.
+働き者|朝[あさ]から休[やす]まずに仕事[しごと]をする祖母[そぼ]は、_だ。|Bà làm việc từ sáng không nghỉ, đúng là người chăm làm.
+実働|休[やす]み時間[じかん]をのぞくと、_は七時間[しちじかん]だ。|Trừ giờ nghỉ ra, thời gian làm việc thực tế là 7 tiếng.
+労力|大[おお]きな橋[はし]を作[つく]るには、多[おお]くの_がいる。|Xây cây cầu lớn cần rất nhiều công sức.
+心労|母[はは]は、病気[びょうき]の祖父[そふ]を心配[しんぱい]する_でやせた。|Mẹ gầy đi vì lo nghĩ cho ông đang bệnh.
+連続|三日[みっか]_で雨[あめ]がふっている。|Mưa liên tục ba ngày.
+手続き|図書館[としょかん]のカードを作[つく]る_をする。|Làm thủ tục cấp thẻ thư viện.
+上達|毎日[まいにち]練習[れんしゅう]して、水泳[すいえい]が_した。|Luyện tập mỗi ngày nên con bơi tiến bộ.
+友達|休[やす]み時間[じかん]に、_とおにごっこをする。|Giờ ra chơi, con chơi đuổi bắt với bạn bè.
+機関車|けむりを出[だ]して、_が線路[せんろ]を走[はし]る。|Đầu máy xe lửa nhả khói chạy trên đường ray.
+機転|_をきかせて、かさの代[か]わりに大[おお]きなふくろを使[つか]う。|Nhanh trí dùng cái túi lớn thay cho ô.
+器械|体育[たいいく]の時間[じかん]に、鉄[てつ]ぼうなどの_運動[うんどう]をする。|Giờ thể dục, tập với dụng cụ như xà đơn.
+機械化|田植[たう]えが_され、仕事[しごと]が楽[らく]になった。|Việc cấy lúa được cơ giới hóa nên đỡ vất vả.
+改良|いちごを_して、もっとあまくする。|Cải tiến giống dâu để ngọt hơn nữa.
+改正|国会[こっかい]で、古[ふる]いほうりつを_する。|Quốc hội sửa đổi luật cũ.
+木材|家[いえ]を建[た]てるために、_を切[き]る。|Cưa gỗ để xây nhà.
+教材|先生[せんせい]が、授業[じゅぎょう]で使[つか]う_を用意[ようい]する。|Cô chuẩn bị giáo cụ dùng trong giờ học.
+管理|飼育係[しいくがかり]が、うさぎ小屋[ごや]のかぎを_する。|Bạn phụ trách nuôi thú quản lý chìa khóa chuồng thỏ.
+管|ガラスの細[ほそ]い_に、赤[あか]い水[みず]を通[とお]す。|Cho nước đỏ chảy qua cái ống thủy tinh nhỏ.
+積もる|一晩[ひとばん]で、雪[ゆき]が五十[ごじゅっ]センチも_。|Chỉ một đêm mà tuyết đọng tới 50 cm.
+面積|たてと横[よこ]の長[なが]さをかけて、長方形[ちょうほうけい]の_を出[だ]す。|Nhân chiều dài với chiều rộng để tính diện tích hình chữ nhật.
+関係|この二[ふた]つの事件[じけん]には、深[ふか]い_がある。|Hai vụ việc này có quan hệ sâu xa.
+関所|むかしは、_で旅人[たびびと]の持[も]ち物[もの]を調[しら]べた。|Ngày xưa, người ta kiểm tra đồ của khách bộ hành ở trạm gác.
+連れる|弟[おとうと]を_のは、姉[あね]の役目[やくめ]だ。|Dẫn em trai theo là nhiệm vụ của chị.
+連休|五月[ごがつ]の五日間[いつかかん]の_に、旅行[りょこう]をする。|Đi du lịch trong kỳ nghỉ dài năm ngày của tháng năm.
+連なる|遠[とお]くに、高[たか]い山[やま]が_。|Phía xa, núi cao nối dài.
+車輪|自転車[じてんしゃ]の_が、くるくる回[まわ]る。|Bánh xe đạp quay tít.
+輪|みんなで手[て]をつないで、大[おお]きな_になる。|Mọi người nắm tay nhau thành vòng tròn lớn.
+約束|三時[さんじ]に会[あ]うと、友[とも]だちと_した。|Con đã hứa với bạn sẽ gặp lúc 3 giờ.
+予約|レストランの席[せき]を、電話[でんわ]で_する。|Gọi điện đặt trước chỗ ở nhà hàng.
+束ねる|長[なが]いかみを、ゴムで_。|Bó mái tóc dài lại bằng dây thun.
+結束|チームの_が強[つよ]くなった。|Tinh thần đoàn kết của đội mạnh hơn.
+受付|病院[びょういん]に着[つ]いたら、まず_で名前[なまえ]を言[い]う。|Đến bệnh viện thì trước tiên nói tên ở quầy tiếp tân.
+日付|手紙[てがみ]のさいごに、今日[きょう]の_を書[か]く。|Cuối thư ghi ngày tháng hôm nay.
+印刷|パソコンで書[か]いた作文[さくぶん]を、紙[かみ]に_する。|In bài văn viết trên máy tính ra giấy.
+目印|本[ほん]の読[よ]みかけのページに、_のシールをはる。|Dán nhãn làm dấu vào trang sách đang đọc dở.
+印刷|この工場[こうじょう]では、毎日[まいにち]新聞[しんぶん]を_する。|Nhà máy này in báo mỗi ngày.
+刷新|古[ふる]いやり方[かた]をやめて、会社[かいしゃ]を_する。|Bỏ cách làm cũ để đổi mới công ty.
+録音|鳥[とり]の鳴[な]き声[ごえ]を、マイクで_する。|Ghi âm tiếng chim hót bằng micro.
+録画|見[み]たいテレビを_して、後[あと]で見[み]る。|Ghi hình chương trình muốn xem để xem sau.
+一票|たった_のちがいで、山田[やまだ]さんが勝[か]った。|Yamada thắng chỉ nhờ hơn một phiếu.
+開票|投票[とうひょう]が終[お]わって、_が始[はじ]まる。|Bỏ phiếu xong, việc kiểm phiếu bắt đầu.
+選手|サッカーの_が、グラウンドに入場[にゅうじょう]する。|Các tuyển thủ bóng đá tiến vào sân.
+当選|たくさんの票[ひょう]を集[あつ]めて、市長[しちょう]に_した。|Giành được nhiều phiếu và trúng cử thị trưởng.
+選挙|国会議員[こっかいぎいん]は、_でえらばれる。|Đại biểu quốc hội được chọn qua bầu cử.
+挙手|答[こた]えがわかった人[ひと]は、_してください。|Ai biết câu trả lời thì xin giơ tay.
+長官|役所[やくしょ]で一番[いちばん]えらい_が、話[はなし]をする。|Trưởng quan đứng đầu cơ quan lên phát biểu.
+官庁|東京[とうきょう]には、国[くに]の仕事[しごと]をする_が集[あつ]まっている。|Các cơ quan nhà nước tập trung ở Tokyo.
+作法|はしの正[ただ]しい持[も]ち方[かた]など、食事[しょくじ]の_を習[なら]う。|Học phép tắc ăn uống như cách cầm đũa đúng.
+文法|英語[えいご]の_は、日本語[にほんご]と大[おお]きくちがう。|Ngữ pháp tiếng Anh khác tiếng Nhật rất nhiều.
+命令|王様[おうさま]の_で、兵隊[へいたい]が動[うご]く。|Lính hành động theo mệnh lệnh của nhà vua.
+法令|国[くに]の_で決[き]められたことを守[まも]る。|Tuân thủ điều pháp lệnh nhà nước quy định.
+観客|満員[まんいん]の_が、選手[せんしゅ]に手[て]をふる。|Khán giả chật kín vẫy tay với các tuyển thủ.
+外観|この家[いえ]は、_は古[ふる]いが中[なか]は新[あたら]しい。|Ngôi nhà này vẻ ngoài cũ nhưng bên trong mới.
+考察|実験[じっけん]の結果[けっか]について、ノートに_を書[か]く。|Viết vào vở phần suy xét về kết quả thí nghiệm.
+察する|顔色[かおいろ]を見[み]て、友[とも]だちの気持[きも]ちを_。|Nhìn nét mặt mà đoán biết tâm trạng của bạn.
+水害|大雨[おおあめ]で川[かわ]があふれ、_が起[お]きた。|Mưa lớn làm sông tràn bờ, gây ra lũ lụt.
+害する|夜[よる]ふかしは、体[からだ]を_。|Thức khuya gây hại cho cơ thể.
+位置|地図[ちず]で、学校[がっこう]の_をたしかめる。|Xem bản đồ để xác định vị trí của trường.
+位|百[ひゃく]の_の数字[すうじ]は、三[さん]だ。|Chữ số hàng trăm là 3.
+最低|今朝[けさ]は、この冬[ふゆ]で_の気温[きおん]だった。|Sáng nay nhiệt độ thấp nhất mùa đông này.
+高低|この土地[とち]は_があって、坂道[さかみち]が多[おお]い。|Vùng đất này cao thấp khác nhau nên nhiều đường dốc.
+海底|しずんだ船[ふね]が、深[ふか]い_でねむっている。|Con tàu đắm nằm yên dưới đáy biển sâu.
+谷底|高[たか]いつり橋[ばし]から_を見下[みお]ろすと、こわい。|Từ cầu treo cao nhìn xuống đáy thung lũng thấy sợ.
+億万|_長者[ちょうじゃ]になって、大[おお]きな家[いえ]に住[す]みたい。|Muốn thành người giàu có hàng trăm triệu và sống trong nhà lớn.
+数億|うちゅうには、_もの星[ほし]がある。|Trong vũ trụ có đến vài trăm triệu ngôi sao.
+前兆|なまずがあばれるのは、じしんの_だという。|Người ta nói cá trê quẫy là điềm báo động đất.
+兆し|雪[ゆき]がとけて、春[はる]の_が見[み]える。|Tuyết tan, thấy dấu hiệu của mùa xuân.
+北極|白[しろ]くまは、地球[ちきゅう]の北[きた]の_にすんでいる。|Gấu trắng sống ở Bắc Cực, phía bắc trái đất.
+極上|とても高[たか]い、_の牛肉[ぎゅうにく]を食[た]べる。|Ăn thịt bò thượng hạng rất đắt tiền.
+直径|円[えん]の中心[ちゅうしん]を通[とお]る線[せん]の長[なが]さを、_という。|Độ dài đoạn thẳng đi qua tâm hình tròn gọi là đường kính.
+口径|レンズの_が大[おお]きいぼうえんきょうで、星[ほし]を見[み]る。|Ngắm sao bằng kính thiên văn có khẩu độ lớn.
+一周|校庭[こうてい]をぐるりと_走[はし]る。|Chạy một vòng quanh sân trường.
+周辺|湖[みずうみ]の_に、きれいなホテルがならぶ。|Khách sạn đẹp nằm san sát ở vùng xung quanh hồ.
+時差|日本[にほん]とベトナムには、二時間[にじかん]の_がある。|Nhật Bản và Việt Nam chênh nhau hai múi giờ.
+差し出す|けいさつの人[ひと]に、拾[ひろ]ったさいふを_。|Chìa cái ví nhặt được ra đưa cho chú cảnh sát.
+各地|日本[にほん]_のおいしい物[もの]が集[あつ]まる。|Món ngon các nơi trên nước Nhật tụ họp về đây.
+各国|オリンピックに、世界[せかい]_の選手[せんしゅ]が出[で]る。|Tuyển thủ các nước trên thế giới dự Olympic.
+特別|たん生日[じょうび]は、一年[いちねん]で一番[いちばん]_な日[ひ]だ。|Sinh nhật là ngày đặc biệt nhất trong năm.
+区別|ふたごの兄弟[きょうだい]は、顔[かお]がにていて_できない。|Hai anh em sinh đôi giống nhau, không phân biệt được.
+種類|アイスクリームの_が多[おお]くて、まよう。|Kem có nhiều chủng loại quá nên con phân vân.
+人類|_は、はじめて月[つき]に立[た]った。|Nhân loại lần đầu đặt chân lên mặt trăng.
+以下|十才[じゅっさい]_、つまり十才[じゅっさい]までの子[こ]どもが入[はい]れる。|Trẻ từ 10 tuổi trở xuống được vào.
+以外|月曜日[げつようび]_は、毎日[まいにち]開[ひら]いている。|Ngoài thứ hai ra, ngày nào cũng mở cửa.
+要点|長[なが]い話[はなし]の_を、短[みじか]くまとめる。|Tóm tắt ngắn gọn ý chính của câu chuyện dài.
+要る|外国[がいこく]へ行[い]くには、パスポートが_。|Đi nước ngoài thì cần hộ chiếu.
+副食|主食[しゅしょく]はごはん、_は焼[や]き魚[ざかな]だ。|Món chính là cơm, món ăn kèm là cá nướng.
+副業|会社員[かいしゃいん]の父[ちち]は、_で畑[はたけ]をしている。|Bố là nhân viên công ty, làm vườn như nghề phụ.
+標高|この山[やま]の_は、三千[さんぜん]メートルだ。|Ngọn núi này có độ cao 3000 mét so với mực nước biển.
+標本|理科室[りかしつ]に、ちょうの_がある。|Phòng khoa học có tiêu bản bướm.
+改札口|駅[えき]の_で、きっぷを入[い]れる。|Cho vé vào cửa soát vé ở ga.
+千円札|おつりに、_を三[さん]まいもらった。|Con được thối lại ba tờ 1000 yên.
+無い|さいふの中[なか]に、お金[かね]が一円[いちえん]も_。|Trong ví không có lấy một yên.
+無理|子[こ]ども一人[ひとり]で、この岩[いわ]を動[うご]かすのは_だ。|Một mình đứa trẻ dịch chuyển tảng đá này là quá sức.
+固める|ゼリーを、れいぞうこで_。|Làm đông cứng thạch trong tủ lạnh.
+固定|たおれないように、本[ほん]だなをかべに_する。|Cố định kệ sách vào tường để không bị đổ.
+散歩|夕方[ゆうがた]、犬[いぬ]と川[かわ]のそばを_する。|Buổi chiều đi dạo với chó bên bờ sông.
+散らかる|かたづけないと、部屋[へや]が_。|Không dọn dẹp thì phòng bừa bộn.
+完全|こわれたおもちゃが、_に元[もと]にもどった。|Món đồ chơi hỏng đã trở lại hoàn toàn như cũ.
+完走|四十二[よんじゅうに]キロのマラソンを、さいごまで_した。|Chạy hết chặng marathon 42 km đến tận cuối.

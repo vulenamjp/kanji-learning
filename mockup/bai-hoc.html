@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kanji">
+<title>Bài học</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="chung.js"></script>
+<script>
+const mode = location.hash.slice(1) || '9', t0 = Date.now();
+const steps = [
+  { kind: 'viet' },
+  { kind: 'chon', title: 'Chữ này nghĩa là gì?', show: '雨', say: 'あめ', opts: ['Bầu trời', 'Mưa', 'Nước', 'Chiều tối'], ans: 1, note: '雨 đọc là あめ, nghĩa là mưa.' },
+  { kind: 'nghe', title: 'Con nghe thấy chữ nào?', say: 'そら', opts: ['天', '夕', '空', '雨'], ans: 2, note: '空 đọc là そら, nghĩa là bầu trời.' },
+  { kind: 'cap', title: 'Nối chữ với nghĩa', pairs: [['空', 'Bầu trời'], ['森', 'Rừng rậm'], ['雨', 'Mưa'], ['山', 'Núi']] },
+];
+const queue = mode === '9' ? steps : steps.slice(1), total = queue.length;
+let at = 0, fin = 0, first = 0;
+document.body.innerHTML = `<div class="les"><header class="top"><button class="x" aria-label="Thoát bài học">${I.x()}</button><div class="bar" role="progressbar" aria-label="Tiến độ bài học"><i style="--p:3%"></i></div></header><main class="stage"></main><footer class="foot"><div><div id="msg" aria-live="polite"></div><button id="go" class="btn" disabled>Kiểm tra</button></div></footer></div>`;
+const leave = () => history.length > 1 ? history.back() : location.href = 'index.html'; // giữ nguyên tiến độ của trang trước
+$('.x').onclick = () => sheet(`<div style="text-align:center">${daruma(120, 'buon')}<h1>Con muốn nghỉ à?</h1><p class="mut" style="margin-top:.4rem">Nghỉ bây giờ thì phải làm lại bài này từ đầu.</p></div><button class="btn" data-x>Học tiếp</button><button class="btn line" id="out">Thoát</button>`).querySelector('#out').onclick = leave;
+const stage = $('.stage'), foot = $('.foot'), msg = $('#msg'), go = $('#go');
+const idle = () => { foot.className = 'foot'; msg.innerHTML = ''; go.style.display = ''; go.className = 'btn'; go.textContent = 'Kiểm tra'; go.disabled = true; go.hidden = false; };
+const result = (ok, note) => {
+  go.style.display = '';
+  ding(ok); const s = queue[at];
+  if (ok) { fin++; if (!s.again) first++; } else queue.push({ ...s, again: true });
+  foot.className = 'foot ' + (ok ? 'good' : 'bad');
+  msg.innerHTML = `<h2>${ok ? 'Tuyệt vời!' : 'Chưa đúng rồi'}</h2><p>${note.replace(/[\u3040-\u9fff]+/g, '<span lang="ja" style="font-size:1.15em">$&</span>')}</p>`;
+  go.className = 'btn' + (ok ? '' : ' red'); go.textContent = 'Tiếp tục'; go.disabled = false;
+  $('.bar i').style.setProperty('--p', Math.max(3, fin / total * 100) + '%');
+  go.onclick = next;
+};
+const next = () => { at++; at < queue.length ? show() : end(); };
+const V = {
+  chon(s) {
+    stage.innerHTML = `<section class="q"><h1>${s.again ? 'Làm lại câu này nhé' : s.title}</h1>${s.kind === 'nghe'
+      ? `<div class="ask"><button class="spk big" aria-label="Nghe lại">${I.loa(76)}</button></div>`
+      : `<div class="ask"><div class="say">${daruma(120)}<div class="bub"><button class="spk" aria-label="Nghe đọc">${I.loa()}</button><span lang="ja">${s.show}</span></div></div></div>`}
+      <div class="opts ${s.kind === 'nghe' ? 'g' : ''}">${s.opts.map(o => `<button class="opt ${s.kind === 'nghe' ? 'ja" lang="ja' : ''}">${o}</button>`).join('')}</div></section>`;
+    $('.spk').onclick = () => say(s.say); if (s.kind === 'nghe') say(s.say);
+    const os = $$('.opt'); let pick = -1;
+    os.forEach((o, i) => o.onclick = () => { pick = i; os.forEach((e, j) => { e.classList.toggle('on', i === j); e.setAttribute('aria-pressed', i === j); }); go.disabled = false; });
+    go.onclick = () => {
+      const ok = pick === s.ans; os.forEach(o => o.disabled = true);
+      os[pick].classList.replace('on', ok ? 'ok' : 'no'); os[s.ans].classList.add('ok'); if (s.kind === 'chon') say(s.say);
+      result(ok, s.note + (ok ? '' : ' Câu này sẽ quay lại ở cuối bài.'));
+    };
+  },
+  cap(s) {
+    const R = [2, 0, 3, 1]; msg.innerHTML = '<p class="mut">Chạm một chữ rồi chạm nghĩa của chữ đó.</p>'; let sel = null, left = s.pairs.length, miss = 0;
+    stage.innerHTML = `<section class="q"><h1>${s.title}</h1><div class="opts g pairs">${s.pairs.map((p, i) => `<button class="opt ja" lang="ja" data-p="${i}" data-c="0">${p[0]}</button><button class="opt" data-p="${R[i]}" data-c="1">${s.pairs[R[i]][1]}</button>`).join('')}</div></section>`;
+    $$('.opt').forEach(b => b.onclick = () => {
+      if (sel === b) { b.classList.remove('on'); sel = null; return; }
+      if (!sel || sel.dataset.c === b.dataset.c) { sel?.classList.remove('on'); b.classList.add('on'); sel = b; return; }
+      const a = sel, ok = a.dataset.p === b.dataset.p; sel = null; a.classList.remove('on');
+      [a, b].forEach(e => { e.classList.add(ok ? 'ok' : 'no'); if (ok) e.disabled = true; setTimeout(() => { e.classList.remove('ok', 'no'); if (ok) e.classList.add('gone'); }, 450); });
+      if (!ok) { miss++; ding(false); } else if (--left) ding(true); else result(true, miss ? 'Con đã nối đủ các cặp.' : 'Con nối đúng hết ngay lần đầu.');
+    });
+  },
+  viet() {
+    const S = ['M50 14C50 28 34 46 18 56', 'M46 31C54 31 66 29 73 27C78 26 79 29 77 35C70 60 50 84 22 97', 'M42 47C50 51 57 58 59 66'];
+    const st = (d, c, w, x = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+    let k = 0, pts = null, pen = false;
+    stage.innerHTML = `<section class="q"><h1>Tập viết chữ này</h1><div class="write"><div class="info"><button class="spk" aria-label="Nghe đọc">${I.loa()}</button><div><b style="font-size:1.5rem;font-weight:900">Chiều tối</b><div class="mut">Hán Việt: Tịch<br><span lang="ja" style="font-size:1.4em">夕日</span> <span lang="ja">ゆうひ</span>: mặt trời chiều</div></div></div><svg class="pad" role="img" aria-label="Ô tập viết chữ 夕" viewBox="0 0 109 109"></svg></div></section>`;
+    $('.spk').onclick = () => say('ゆうひ');
+    const pad = $('.pad');
+    const P = d => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', d); const L = e.getTotalLength(); return Array.from({ length: 24 }, (_, i) => { const q = e.getPointAtLength(L * i / 23); return [q.x, q.y]; }); };
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const draw = () => {
+      const s = S[k] && P(S[k])[0];
+      pad.innerHTML = `<path d="M54.500 4v101M4 54.500h101" stroke="#e5e5e5" stroke-width=".8" stroke-dasharray="3 3"/>` + S.map((d, i) => st(d, i < k ? '#58cc02' : '#e9e9e9', 8)).join('') +
+        (s ? st(S[k], '#1cb0f6', 1.2, 'stroke-dasharray="3 3"') + `<circle cx="${s[0]}" cy="${s[1]}" r="5" fill="#1cb0f6"/><text x="${s[0]}" y="${s[1] + 2.2}" font-size="6.500" font-weight="900" text-anchor="middle" fill="#fff">${k + 1}</text>` : '') + '<polyline fill="none" stroke="#3c3c3c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+      msg.innerHTML = s ? `<p class="mut">Nét ${k + 1} trên 3: bắt đầu từ chấm xanh.</p>` : '';
+    };
+    const pos = e => { const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(pad.getScreenCTM().inverse()); return [q.x, q.y]; };
+    const same = (u, d) => { // so nét vẽ với nét mẫu, tính cả chiều viết
+      const e = P(d), len = [0]; for (let i = 1; i < u.length; i++) len.push(len[i - 1] + dist(u[i], u[i - 1]));
+      const L = len.at(-1); if (L < 8) return false;
+      const r = e.map((_, i) => { const t = L * i / 23; let j = len.findIndex(x => x >= t - 1e-6); if (j < 1) return u[0]; const f = (t - len[j - 1]) / (len[j] - len[j - 1] || 1); return [u[j - 1][0] + (u[j][0] - u[j - 1][0]) * f, u[j - 1][1] + (u[j][1] - u[j - 1][1]) * f]; });
+      return dist(r[0], e[0]) < 20 && dist(r[23], e[23]) < 20 && r.reduce((a, q, i) => a + dist(q, e[i]), 0) / 24 < 13;
+    };
+    pad.onpointerdown = e => { if (e.pointerType === 'pen') pen = true; if (k > 2 || pts || (pen && e.pointerType === 'touch')) return; // có bút thì bỏ qua lòng bàn tay
+      try { pad.setPointerCapture(e.pointerId); } catch {} pts = [pos(e)]; pts.id = e.pointerId; };
+    pad.onpointermove = e => { if (pts?.id !== e.pointerId) return; pts.push(pos(e)); $('polyline', pad).setAttribute('points', pts.map(p => p.join()).join(' ')); };
+    pad.onpointerup = pad.onpointercancel = e => {
+      if (pts?.id !== e.pointerId) return; const ok = same(pts, S[k]); pts = null;
+      if (ok) { k++; draw(); if (k === 3) result(true, 'Con viết đúng cả 3 nét.'); return; }
+      draw(); pad.classList.add('shake'); setTimeout(() => pad.classList.remove('shake'), 300);
+    };
+    draw();
+  },
+};
+V.nghe = V.chon;
+const show = () => { idle(); V[queue[at].kind](queue[at]); if (/viet|cap/.test(queue[at].kind)) go.style.display = 'none'; stage.scrollTop = 0; };
+const end = () => {
+  const sec = Math.round((Date.now() - t0) / 1000), pc = Math.round(first / total * 100), all = mode === '10';
+  $('.top').style.visibility = 'hidden';
+  stage.innerHTML = `<section class="end">${daruma(220)}<h1>Hoàn thành bài học!</h1><div class="tiles">${[['Kinh nghiệm', '+15', '#ffc800', '#8a6800'], ['Chính xác', pc + '%', '#58cc02', '#2f6b00'], ['Thời gian', `${sec / 60 | 0}:${String(sec % 60).padStart(2, 0)}`, '#1cb0f6', '#0f6796']].map(([a, b, c, d], i) => `<div class="tile" style="--i:${i};--c:${c};--d:${d}">${a}<b>${b}</b></div>`).join('')}</div></section>`;
+  foot.className = 'foot'; msg.innerHTML = all ? '<p>Con đã xong hết nhiệm vụ hôm nay.</p>' : mode === '9' ? '<p>Còn 1 nhiệm vụ nữa là xong hôm nay.</p>' : ''; go.className = 'btn';
+  go.onclick = () => mode === 'on' ? leave() : location.href = all ? 'chuoi-ngay.html#xong' : 'index.html#xong9';
+};
+show();
+</script>
+</body>
+</html>

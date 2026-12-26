@@ -1,0 +1,27 @@
+児童|この小学校[しょうがっこう]には、五百人[ごひゃくにん]の_がいる。|Trường tiểu học này có 500 học sinh.
+夜景|夜[よる]になると、ホテルのまどから町[まち]の_が見[み]える。|Đêm xuống, từ cửa sổ khách sạn thấy cảnh đêm của thành phố.
+愛犬|しっぽをふる_に、水[みず]をやる。|Cho chú chó cưng đang vẫy đuôi uống nước.
+夫|けっこんして十年[じゅうねん]になる_と、旅行[りょこう]に行[い]く。|Đi du lịch với người chồng đã cưới được mười năm.
+泣く|ころんだ弟[おとうと]が、いたくて_。|Em trai bị ngã, đau quá nên khóc.
+氏名|テストの用紙[ようし]に、自分[じぶん]の_を書[か]く。|Viết họ tên của mình vào giấy kiểm tra.
+実験|理科[りか]の_で、二[ふた]つの薬[くすり]をまぜる。|Trộn hai loại thuốc trong giờ thí nghiệm khoa học.
+名案|だれも思[おも]いつかなかった、すばらしい_だ。|Đúng là ý hay tuyệt vời mà chưa ai nghĩ ra.
+合唱|音楽会[おんがくかい]で、クラス全員[ぜんいん]が歌[うた]を_する。|Ở buổi hòa nhạc, cả lớp cùng hợp xướng.
+学芸会|学校[がっこう]の_で、クラスのみんながげきをする。|Cả lớp diễn kịch ở hội diễn văn nghệ của trường.
+野菜|にんじんやキャベツなどの_を食[た]べる。|Ăn các loại rau như cà rốt, bắp cải.
+四季|日本[にほん]には、春夏秋冬[しゅんかしゅうとう]の_がある。|Nhật Bản có bốn mùa xuân hạ thu đông.
+子鹿|親[おや]の後[うし]ろを、生[う]まれたばかりの_が歩[ある]く。|Chú hươu con mới sinh đi theo sau mẹ.
+自然|木[き]や川[かわ]などの、ゆたかな_を守[まも]る。|Bảo vệ thiên nhiên trù phú như cây cối, sông ngòi.
+夕飯|夜[よる]の七時[しちじ]に、家族[かぞく]で_を食[た]べる。|Bảy giờ tối, cả nhà cùng ăn bữa tối.
+衣服|寒[さむ]くなったので、冬[ふゆ]の_を着[き]る。|Trời trở lạnh nên mặc quần áo mùa đông.
+灯台|海[うみ]の近[ちか]くの_が、船[ふね]に光[ひかり]を送[おく]る。|Ngọn hải đăng gần biển chiếu sáng cho tàu thuyền.
+商店街|魚屋[さかなや]や花屋[はなや]がならぶ_で、買[か]い物[もの]をする。|Mua sắm ở phố mua bán có tiệm cá, tiệm hoa san sát.
+城|とのさまが住[す]む_には、高[たか]い石[いし]のかべがある。|Lâu đài nơi lãnh chúa ở có tường đá cao.
+倉庫|使[つか]わないつくえを、学校[がっこう]のうらの_にしまう。|Cất bàn không dùng vào nhà kho sau trường.
+方法|早[はや]く計算[けいさん]する_を考[かんが]える。|Nghĩ ra phương pháp tính nhanh.
+号令|「気[き]をつけ。」という先生[せんせい]の_で、まっすぐならぶ。|Xếp hàng thẳng theo hiệu lệnh "Nghiêm!" của thầy.
+半径|円[えん]の中心[ちゅうしん]からふちまでの長[なが]さを、_という。|Độ dài từ tâm đến mép hình tròn gọi là bán kính.
+楽隊|ラッパやたいこを鳴[な]らして、_が行進[こうしん]する。|Đội nhạc vừa diễu hành vừa thổi kèn đánh trống.
+昨夜|_はおそくまで起[お]きていたので、今朝[けさ]はねむい。|Tối qua thức khuya nên sáng nay buồn ngủ.
+競走|どちらが速[はや]く走[はし]れるか、友[とも]だちと_する。|Chạy đua với bạn xem ai chạy nhanh hơn.
+梅|庭[にわ]の_の木[き]に、赤[あか]い花[はな]がさく。|Cây mơ trong vườn nở hoa đỏ.

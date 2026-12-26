@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.log
+.env*
+
+# dữ liệu học của bé, không đưa lên git
+ban-sao-*.json
+nhat-ky-*.csv
