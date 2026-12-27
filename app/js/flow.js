@@ -5,6 +5,7 @@ import { app, today, refresh } from './store.js';
 import { session } from './session.js';
 import { hasVoice } from './ui.js';
 import { BAN, prep } from './thuong.js';
+import { need } from './tieng.js';
 const go = h => { if (location.hash === h) dispatchEvent(new HashChangeEvent('hashchange')); else location.hash = h; };
 export const home = () => go('#hoc');
 const jobs = () => L.plan(app.s, app.c, today()).jobs.filter(j => !j.done);
@@ -16,6 +17,7 @@ const after = (o, d) => {
   if (L.nextLesson(s, c) < 0 && !s.gold[c.id + ':het']) { s.gold[c.id + ':het'] = d; return { ...o, both: true, title: 'Con đã học hết khóa!', text: s.goal.gift ? `Phần thưởng: ${s.goal.gift}` : 'Daruma đã có đủ hai mắt.', go: 'Tiếp tục', on: () => go('#chuoi-ngay') }; }
   if (full) return { ...o, msg: 'Con đã xong hết việc hôm nay.', go: 'Tiếp tục', on: () => go('#chuoi-ngay') };
   if (left.length && !had) return { ...o, msg: `Còn ${left.length} việc: ${jobName(left[0])}.`, go: 'Làm tiếp', on: () => startJob(left[0]), alt: 'Về trang học' };
+  const n = L.nextLesson(s, c); if (n >= 0 && !left.length) return { ...o, go: `Học tiếp bài ${n + 1}`, on: () => lesson(n), alt: 'Về trang học' };
   return { ...o, go: 'Về trang học', on: home };
 };
 // quiz không sai câu nào thì được thưởng; sai thì chỉ cho bé cách nhận
@@ -24,6 +26,8 @@ const gift = (o, key, name, d, { right, total }, hint) => {
   if (right === total) { const qua = L.award(app.s, { key, d, name, n: BAN.length }); prep(); return qua ? { ...o, qua } : o; }
   return hint && !o.text && !app.s.got?.some(g => g.k === key) ? { ...o, text: `Con sai ${total - right} câu. Ôn lại bài này mà không sai câu nào thì được tặng một bạn Pokémon.` } : o;
 };
+// tiếng đọc của các bài có mặt trong buổi này
+const sound = cards => need([0, ...new Set(cards.map(x => lessonsOf(app.c).findIndex(l => l.items.includes(x.item)) + 1))].filter((n, i) => !i || n));
 const SC = q => ({ ...q, score: true });
 // từ nào có câu thì thành câu điền từ, từ còn lại (khóa tự nhập) vẫn hiện dạng danh sách
 const vocab = (item, items) => {
@@ -37,16 +41,16 @@ export const learnSteps = l => [
 ];
 export function lesson(i) {
   refresh(); const { s, c } = app, l = lessonsOf(c)[i], cards = cardsOf(c, i), learn = learnSteps(l), quiz = L.lessonQuiz(c, cards, { voice: hasVoice() }).map(SC);
-  const r = s.resume?.course === c.id && s.resume.idx === i ? s.resume : null;
+  sound(cards); const r = s.resume?.course === c.id && s.resume.idx === i ? s.resume : null;
   session({ type: 'Bài mới', name: l.title, idx: i, resumeTo: learn.length, start: Math.min(r?.at ?? 0, learn.length), keep: r, steps: [...learn, { kind: 'vao', n: quiz.length }, ...quiz], leave: home,
     finish(r) { const { res, pc } = r, d = refresh(); L.markDone(s, i, 'hoc', d, pc); cards.forEach(x => L.grade(s, x.id, res.get(x.id) !== false, d, 'moi')); s.kn += 15; return gift(after({ title: 'Hoàn thành bài học!', kn: 15 }, d), 'b' + i, `Bài ${i + 1}: ${l.title}`, d, r, true); } });
 }
 export function reread(i) {
-  refresh(); const l = lessonsOf(app.c)[i];
+  refresh(); const l = lessonsOf(app.c)[i]; sound(cardsOf(app.c, i));
   session({ type: 'Xem lại', name: l.title, idx: i, steps: learnSteps(l), leave: home, finish() { app.s.kn += 5; return after({ title: 'Con đã xem lại xong!', kn: 5 }, refresh()); } });
 }
 const ask = (type, name, idx, cards, xp, done, key, label) => {
-  const { s, c } = app, steps = L.reviewQuiz(c, cards, { voice: hasVoice() }).map(SC);
+  const { s, c } = app, steps = L.reviewQuiz(c, cards, { voice: hasVoice() }).map(SC); sound(cards);
   session({ type, name, idx, steps, leave: home, finish(o) { const d = refresh(); cards.forEach(x => o.res.has(x.id) && L.grade(s, x.id, o.res.get(x.id), d)); s.kn += xp; done?.(o, d); const out = after({ title: 'Ôn xong rồi!', kn: xp }, d); return key ? gift(out, key, label, d, o, idx >= 0) : out; } });
 };
 export function review() {
@@ -64,7 +68,7 @@ export const skipKey = i => app.c.id + ':' + i;
 // nhảy tới bài `to`: làm quiz về các bài từ bài hiện tại tới trước `to`
 export function skip(to) {
   const d = refresh(), { s, c } = app, from = L.nextLesson(s, c), range = Array.from({ length: to - from }, (_, k) => from + k), cards = range.flatMap(i => cardsOf(c, i));
-  const steps = L.skipQuiz(c, cards, { voice: hasVoice() }).map(SC), allow = L.maxWrong(steps.length);
+  const steps = L.skipQuiz(c, cards, { voice: hasVoice() }).map(SC), allow = L.maxWrong(steps.length); sound(cards);
   (s.tried ??= {})[skipKey(to)] = d;
   const name = range.length > 1 ? `Bài ${from + 1} đến bài ${to}` : `Bài ${to}: ${lessonsOf(c)[from].title}`;
   session({ type: 'Nhảy cóc', name, idx: from, exam: true, allow, steps: [{ kind: 'vao' }, ...steps], leave: home, finish(r) { const { passed, res, pc } = r;

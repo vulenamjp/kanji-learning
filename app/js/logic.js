@@ -43,8 +43,9 @@ export function plan(s, c, today) {
   const old = Object.entries(doneOf(s)).filter(([, x]) => x.d === today && x.how === 'hoc').map(([i]) => +i), next = lessonsOf(c).map((_, i) => i).filter(i => !isDone(s, i));
   const jobs = [];
   if (s.today.rev) jobs.push({ k: 'on', n: s.today.rev, done: s.today.revDone });
-  for (let i = 0; i < Math.max(les, learned); i++) jobs.push({ k: 'bai', i: i < learned ? old[i] : next[i - learned], bu: on && i >= s.goal.per, done: i < learned });
-  return { on, jobs, can: learned < (on ? les : Math.min(left, 1)), complete: s.today.act && jobs.every(j => j.done), left: total - doneCount(s), total };
+  for (let i = 0; i < Math.max(les, learned); i++) jobs.push({ k: 'bai', i: i < learned ? old[i] : next[i - learned], bu: on && i >= s.goal.per && i < les, done: i < learned });
+  return { on, jobs, can: learned < left, // học bao nhiêu bài một ngày cũng được, mục tiêu ngày chỉ là mức tối thiểu
+    complete: s.today.act && jobs.every(j => j.done), left: total - doneCount(s), total };
 }
 // gọi sau mỗi buổi học xong; trả true nếu vừa đủ việc trong ngày
 export function closeDay(s, c, today) {

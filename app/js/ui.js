@@ -20,22 +20,7 @@ export const sheet = html => {
   s.firstElementChild.focus({ preventScroll: true }); return s;
 };
 export const note = (title, text) => sheet(`<div style="text-align:center"><h1>${esc(title)}</h1><p class="mut" style="margin-top:.5rem;white-space:pre-line">${esc(text)}</p></div><button class="btn" data-x>Đã hiểu</button>`);
-let lang = 'ja'; export const setLang = l => { lang = l; };
-export const hasVoice = () => { try { return speechSynthesis.getVoices().some(v => v.lang.toLowerCase().startsWith(lang)); } catch { return false; } };
-// ưu tiên giọng có sẵn trong máy: giọng tải qua mạng hay chậm hoặc im ở lần đầu
-const voice = () => { const v = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(lang)), own = v.filter(v => v.localService); return own.find(v => /kyoko|o-?ren|hattori|otoya/i.test(v.name)) ?? own.find(v => v.default) ?? own[0] ?? v[0]; };
-let cur = null, wait = 0; // giữ câu đang đọc để trình duyệt không dọn mất giữa chừng
-export const say = (t, left = 2) => {
-  try {
-    clearTimeout(wait); const S = speechSynthesis; cur = null; if (S.speaking || S.pending) S.cancel(); S.resume();
-    const u = cur = new SpeechSynthesisUtterance(t), v = voice(), again = () => { if (cur === u && left) say(t, left - 1); };
-    u.lang = lang === 'ja' ? 'ja-JP' : lang === 'vi' ? 'vi-VN' : lang; if (v) u.voice = v; u.rate = .8;
-    u.onstart = u.onend = u.onboundary = () => { if (cur === u) clearTimeout(wait); };
-    u.onerror = e => { if (cur !== u) return; clearTimeout(wait); if (e.error !== 'not-allowed') wait = setTimeout(again, 120); };
-    S.speak(u); wait = setTimeout(again, left === 2 ? 900 : 2000); // có lúc máy nuốt mất câu mà không báo gì
-  } catch {}
-};
-export const hush = () => { clearTimeout(wait); cur = null; try { speechSynthesis.cancel(); } catch {} };
+export { say, hush, hasVoice, setLang } from './tieng.js';
 let ac;
 export const ding = ok => { try { ac ??= new AudioContext(); ac.resume(); (ok ? [660, 990] : [260, 200]).forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .11; o.frequency.value = f; o.type = ok ? 'sine' : 'triangle'; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .28); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .3); }); } catch {} };
 // đưa file ra ngoài: iPhone, iPad dùng bảng chia sẻ, máy tính thì tải về

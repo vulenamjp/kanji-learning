@@ -13,7 +13,7 @@ export const loadBuiltin = async () => builtin ??= await (await fetch('courses/k
 export const customs = () => Object.keys(localStorage).filter(k => k.startsWith(CK)).map(k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }).filter(Boolean);
 export const saveCourse = c => { try { localStorage.setItem(CK + c.id, JSON.stringify(c)); return true; } catch { return false; } };
 export const dropCourse = id => localStorage.removeItem(CK + id);
-export const openCourse = async id => { const b = await loadBuiltin(); app.c = customs().find(c => c.id === id) ?? b; if (app.s) app.s.goal.course = app.c.id; setLang(app.c.lang); return app.c; };
+export const openCourse = async id => { const b = await loadBuiltin(); app.c = customs().find(c => c.id === id) ?? b; if (app.s) app.s.goal.course = app.c.id; setLang(app.c.lang, app.c.id); return app.c; };
 export const refresh = () => { const d = today(); if (app.s.last !== d) { settle(app.s, d); save(); } return d; };
 export const theme = () => { const t = app.s?.theme ?? 'auto', dark = t === 'toi' || (t === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.dataset.theme = dark ? 'dark' : 'light'; document.querySelector('meta[name=theme-color]').content = dark ? '#131f24' : '#ffffff'; };
 export const backup = () => JSON.stringify({ format: 'hoc-moi-ngay-ban-sao', version: 1, saved: new Date().toISOString(), state: app.s, courses: customs() });

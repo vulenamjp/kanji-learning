@@ -11,7 +11,7 @@ const rnd = (x = 7) => () => (x = x * 16807 % 2147483647) / 2147483647;
 test('ngày đầu: một bài 3 chữ, xong thì chuỗi là 1', () => {
   const s = S(); const p = L.plan(s, C, D);
   assert.equal(p.jobs.length, 1); assert.equal(lessonsOf(C)[p.jobs[0].i].items.length, 3); assert.equal(p.complete, false);
-  assert.equal(learn(s, D), true); assert.equal(L.streak(s, D), 1); assert.equal(L.plan(s, C, D).can, false);
+  assert.equal(learn(s, D), true); assert.equal(L.streak(s, D), 1); assert.equal(L.plan(s, C, D).can, true); assert.equal(L.streak(s, D), 1);
 });
 test('hôm sau có việc ôn, làm đủ hai việc mới tính ngày', () => {
   const s = S(); learn(s, D); const d = L.addDays(D, 1); L.settle(s, d);
@@ -32,7 +32,7 @@ test('ngày nghỉ không làm đứt chuỗi, vẫn cho học thêm một bài'
   const s = S({ days: [0, 1, 2, 3, 4] }); for (let i = 0; i < 5; i++) full(s, L.addDays(D, i));
   const sat = L.addDays(D, 5); L.settle(s, sat); const p = L.plan(s, C, sat); assert.equal(p.jobs.length, 0); assert.equal(p.can, true); assert.equal(p.complete, false);
   const mon = L.addDays(D, 7); L.settle(s, mon); assert.equal(L.streak(s, mon), 5); assert.equal(s.debt, 0);
-  const t = S({ days: [0, 1, 2, 3, 4] }); L.settle(t, sat); assert.equal(learn(t, sat), true); assert.equal(L.plan(t, C, sat).can, false);
+  const t = S({ days: [0, 1, 2, 3, 4] }); L.settle(t, sat); assert.equal(learn(t, sat), true); assert.equal(L.plan(t, C, sat).can, true);
 });
 test('7 ngày liền được thêm lượt, tối đa 3', () => {
   const s = S(); for (let i = 0; i < 21; i++) full(s, L.addDays(D, i)); assert.equal(s.freezes, 3); assert.equal(L.streak(s, L.addDays(D, 20)), 21);
@@ -86,4 +86,8 @@ test('phần thưởng: bạn đầu là Pikachu, mỗi khóa thưởng một l�
   const s = {}; assert.equal(L.award(s, { key: 'a', d: '2027-01-01', name: 'x', n: 151 }).id, 25); assert.equal(L.award(s, { key: 'a', d: '2027-01-02', name: 'x', n: 151 }), null);
   for (let k = 0; k < 150; k++) assert.ok(L.award(s, { key: 'k' + k, d: '2027-01-02', name: 'x', n: 151 })); assert.equal(new Set(s.got.map(g => g.id)).size, 151);
   const g = L.award(s, { key: 'nua', d: '2027-01-03', name: 'x', n: 151 }); assert.ok(g.id >= 1 && g.id <= 151);
+});
+test('một ngày học bao nhiêu bài cũng được, không bị ghi là học bù', () => {
+  const s = S(); for (let k = 0; k < 6; k++) { assert.equal(L.plan(s, C, D).can, true); learn(s, D); } const p = L.plan(s, C, D);
+  assert.equal(p.jobs.filter(j => j.k === 'bai' && j.done).length, 6); assert.ok(!p.jobs.some(j => j.bu)); assert.equal(p.complete, true); assert.equal(s.days[D], 'done'); L.settle(s, L.addDays(D, 1)); assert.equal(s.debt, 0);
 });

@@ -12,7 +12,7 @@ if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 fs.mkdirSync('app/mau', { recursive: true }); for (const f of fs.readdirSync('content/mau')) fs.copyFileSync('content/mau/' + f, 'app/mau/' + f);
 fs.mkdirSync('app/courses', { recursive: true }); fs.writeFileSync('app/courses/kanken7.json', JSON.stringify(course));
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
-const files = walk('app').map(f => f.slice(4)).filter(f => f !== 'sw.js' && !/(^|\/)\./.test(f)).sort();
+const files = walk('app').map(f => f.slice(4)).filter(f => f !== 'sw.js' && !f.startsWith('am/') && !/(^|\/)\./.test(f)).sort();
 const h = crypto.createHash('sha1'); for (const f of files) h.update(f).update(fs.readFileSync('app/' + f));
 const sw = fs.readFileSync('scripts/sw.template.js', 'utf8');
 h.update(sw);
