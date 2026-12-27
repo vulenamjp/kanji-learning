@@ -78,3 +78,12 @@ test('log ra CSV: có đủ cột, che công thức', () => {
 test('câu điền từ: luôn đủ 4 lựa chọn, một đáp án, không có từ gần nghĩa', () => {
   for (const l of lessonsOf(C)) for (const i of l.items) for (const w of i.words) for (let k = 0; k < 5; k++) { const q = L.fillQ(i, w, l.items); assert.equal(q.options.length, 4, w.text); assert.equal(q.options[q.answer], w); assert.equal(new Set(q.options.map(o => o.text)).size, 4); assert.ok(!q.options.some(o => w.fill.not?.includes(o.text)), w.text); }
 });
+test('âm đọc của chữ đơn lấy từ chính chữ đó, không lấy từ ghép', () => {
+  assert.equal(L.charSay({ text: '愛', on: 'アイ', words: [{ reading: 'あいけん' }] }), 'アイ'); assert.equal(L.charSay({ text: '冷', on: 'レイ', kun: 'つめ(たい)、ひ(える)' }), 'レイ、つめたい、ひえる'); assert.equal(L.charSay({ text: 'x', reading: 'エックス' }), 'エックス');
+  for (const l of lessonsOf(C)) for (const i of l.items) { const t = L.charSay(i); assert.match(t, /^[ぁ-んァ-ンー、]+$/, i.text); }
+});
+test('phần thưởng: bạn đầu là Pikachu, mỗi khóa thưởng một lần, không trùng cho tới khi đủ', () => {
+  const s = {}; assert.equal(L.award(s, { key: 'a', d: '2027-01-01', name: 'x', n: 151 }).id, 25); assert.equal(L.award(s, { key: 'a', d: '2027-01-02', name: 'x', n: 151 }), null);
+  for (let k = 0; k < 150; k++) assert.ok(L.award(s, { key: 'k' + k, d: '2027-01-02', name: 'x', n: 151 })); assert.equal(new Set(s.got.map(g => g.id)).size, 151);
+  const g = L.award(s, { key: 'nua', d: '2027-01-03', name: 'x', n: 151 }); assert.ok(g.id >= 1 && g.id <= 151);
+});

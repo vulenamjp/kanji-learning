@@ -23,5 +23,6 @@ export function restore(text) {
   if (b?.format !== 'hoc-moi-ngay-ban-sao' || b.version !== 1 || s?.v !== 1 || !s.goal || !Array.isArray(s.log) || !iso(s.last) || !s.done || !s.cards || !s.days || !/^\d{4}$/.test(s.pin)) return 'Đây không phải file bản sao của app này.';
   const cs = []; for (const c of b.courses ?? []) { const r = checkCourse(c); if (r.errors.length) return 'Khóa học trong bản sao bị lỗi: ' + r.errors[0]; cs.push(r.course); }
   for (const c of cs) if (!saveCourse(c)) return 'Máy không đủ chỗ để khôi phục.';
+  if (s.got !== undefined) s.got = Array.isArray(s.got) ? s.got.filter(g => Number.isInteger(g?.id) && g.id > 0 && g.id < 152 && typeof g.k === 'string' && iso(g.d)).map(g => ({ ...g, t: String(g.t ?? ''), c: Math.abs(g.c | 0) })) : []; if (!(s.next > 0 && s.next < 152)) delete s.next;
   app.s = s; return save() ? '' : 'Máy không đủ chỗ để khôi phục.';
 }

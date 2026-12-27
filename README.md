@@ -18,6 +18,7 @@ Muốn học không cần mạng và có icon riêng thì đưa thư mục `app/
 - Mỗi ngày: ôn tối đa 15 chữ đến hạn và 1 bài mới. Lỡ ngày thì mỗi ngày sau thêm tối đa 1 bài bù.
 - Nhảy cóc: quiz về các bài muốn bỏ qua, đúng từ 80% là qua. Tối đa 5 bài một lần, mỗi mốc thử một lần một ngày. Chữ đã nhảy qua vẫn được ôn lại sau 7 ngày. Nhảy cóc không thay cho bài mới của ngày hôm đó.
 - Ôn lại sau 1, 2, 4, 7, 14, 30, 60 ngày. Trả lời sai thì hôm sau gặp lại.
+- Quiz không sai câu nào thì được một bạn Pokémon, cất vào tab Sưu tập (151 bạn). Mỗi bài, mỗi chương, mỗi mốc nhảy cóc thưởng một lần, ôn hằng ngày mỗi ngày một lần.
 - Nhật ký ghi giờ bắt đầu, giờ kết thúc, thời gian học chữ, tập viết, đọc bài, quiz, số câu đúng, câu sai. Đồng hồ dừng khi tắt màn hình hoặc sau 2 phút không chạm.
 
 ## Thêm khóa học
@@ -36,3 +37,5 @@ Nội dung Kanken 7 ở `content/kanken7/*.txt`, mỗi chữ một dòng. Câu �
 ## Nguồn
 
 Nét chữ: KanjiVG, Ulrich Apel, CC BY-SA 3.0. Font: Klee One, Nunito (SIL OFL 1.1). Icon: Phosphor (MIT).
+
+Hình Pokémon thuộc bản quyền Nintendo, Creatures, GAME FREAK và The Pokémon Company, không nằm trong repo này. App chỉ tải hình từ kho PokéAPI về máy của bé khi bé được thưởng.

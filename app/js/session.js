@@ -1,9 +1,10 @@
 // Một buổi học: chạy lần lượt các bước, chấm điểm, đo giờ, ghi nhật ký
-import { Clock, strokeName } from './logic.js';
+import { Clock, strokeName, charSay } from './logic.js';
 import { plain } from './course.js';
 import { app, save, today } from './store.js';
 import { $, $$, esc, rb, word, sheet, say, hush, ding, I, daruma, clockTxt, jaOf } from './ui.js';
 import { demoSvg, markSvg, writer } from './pad.js';
+import { card, fill, BAN } from './thuong.js';
 const PART = { the: 'hoc', tu: 'hoc', dien: 'hoc', ghi: 'hoc', vao: 'quiz', theo: 'viet', nho: 'viet', doan: 'doc' };
 export let live = null; // buổi đang chạy, để main.js dừng khi đổi trang
 const spk = (t, big = '') => `<button class="spk ${big}" data-say="${esc(t)}" aria-label="Nghe đọc">${I.loa(big ? 76 : 26)}</button>`;
@@ -64,7 +65,7 @@ export function session({ type, name, idx = -1, steps, start = 0, keep, exam = f
       const why = { nguoc: 'Con viết ngược chiều rồi. ', thutu: 'Nét đó để sau nhé. ', ngan: 'Nét ngắn quá. ', sai: 'Chưa đúng nét. ' }[v] ?? '';
       msg.innerHTML = `<p class="${why ? 'err' : 'mut'}">${why}${memory && !h ? `${base}.` : `${base}${nm ? ': ' + nm : ''}. Bắt đầu từ chấm xanh.`}</p>`;
     }, done(clean) {
-      const h = $('#hint'); if (h) h.style.visibility = 'hidden'; say((w?.sentence ? plain(w.sentence.text) : w?.reading) || it.words[0]?.reading || it.text);
+      const h = $('#hint'); if (h) h.style.visibility = 'hidden'; say((w?.sentence ? plain(w.sentence.text) : w?.reading) || charSay(it));
       if (q.score) return result(clean, clean ? `Con viết đúng cả ${n} nét của chữ ${it.text}.` : `Con cần gợi ý khi viết chữ ${it.text}.`);
       ding(true); bar(); foot.className = 'foot good'; msg.innerHTML = `<h2>${clean ? 'Đẹp lắm!' : 'Xong rồi!'}</h2><p>${memory && !clean ? 'Lần này con cần gợi ý. Quiz sẽ hỏi lại chữ này.' : `Đủ ${n} nét, đúng thứ tự.`}</p>`; button('Tiếp tục', next); go.focus({ preventScroll: true });
     } });
@@ -73,8 +74,8 @@ export function session({ type, name, idx = -1, steps, start = 0, keep, exam = f
   const V = {
     ghi(q) { stage.innerHTML = `<section class="q"><h1>${esc(q.note.title || name)}</h1><div class="know"><p class="wide" style="white-space:pre-line;font-size:1.3rem;line-height:1.7">${esc(q.note.text)}</p></div></section>`; button('Tiếp tục', next); },
     the(q) {
-      const i = q.item, main = i.words[0]?.reading || i.reading || i.text;
-      stage.innerHTML = `<section class="q"><h1>${c.lang === 'ja' ? 'Chữ mới' : 'Mục mới'}</h1><div class="know the"><div class="duo"><div id="demo">${i.strokes ? demoSvg(i) : `<div${ja} style="font-size:${i.text.length > 3 ? 2 : 5}rem;line-height:1.2">${esc(i.text)}</div>`}</div><div class="tools">${spk(main)}${i.strokes ? `<button class="btn line tight" id="re">Xem lại nét</button>` : ''}</div></div>
+      const i = q.item;
+      stage.innerHTML = `<section class="q"><h1>${c.lang === 'ja' ? 'Chữ mới' : 'Mục mới'}</h1><div class="know the"><div class="duo"><div id="demo">${i.strokes ? demoSvg(i) : `<div${ja} style="font-size:${i.text.length > 3 ? 2 : 5}rem;line-height:1.2">${esc(i.text)}</div>`}</div><div class="tools">${spk(charSay(i))}${i.strokes ? `<button class="btn line tight" id="re">Xem lại nét</button>` : ''}</div></div>
       <div><p style="font-size:1.9rem;font-weight:900;line-height:1.25;margin-bottom:.8rem">${esc(i.meaning)}</p><dl class="defs" style="margin:0">${[['Hán Việt', i.hv], ['Âm on', i.on, 1], ['Âm kun', i.kun, 1], ['Cách đọc', i.reading, 1], ['Số nét', i.strokes?.length]].filter(x => x[1]).map(([a, b, j]) => `<dt>${a}</dt><dd${j ? ja : ''}>${esc(b)}</dd>`).join('')}</dl></div></div></section>`;
       if (i.strokes) $('#re').onclick = () => { $('#demo').innerHTML = demoSvg(i); };
       button('Tiếp tục', next);
@@ -121,14 +122,26 @@ export function session({ type, name, idx = -1, steps, start = 0, keep, exam = f
     },
   };
   const show = () => { const q = queue[at]; foot.className = 'foot'; msg.innerHTML = ''; clock.set(q.part ?? PART[q.kind] ?? 'quiz', Date.now()); bar(); V[q.kind](q); stage.scrollTop = 0; };
+  // không sai câu nào: mở quà, gặp bạn mới, rồi mới tới bảng kết quả
+  const openGift = (g, then) => {
+    const b = BAN[g.id - 1], open = () => {
+      stage.innerHTML = `<section class="end gap2"><p class="mut">${s.got.filter(x => x.id === g.id).length > 1 ? 'Bạn cũ quay lại thăm con' : 'Bạn mới của con'}</p>${card(g)}</section>`; fill(stage); ding(true); if (c.lang === 'ja') say(b.ja.replace(/[♀♂]/, ''));
+      button('Cất vào bộ sưu tập', () => { hush(); then(); });
+    };
+    foot.className = 'foot'; msg.innerHTML = ''; fill(Object.assign(document.createElement('div'), { innerHTML: card(g) }));
+    stage.innerHTML = `<section class="end"><button class="hop" aria-label="Mở quà">${I.qua(150)}</button><h1>Con không sai câu nào!</h1><p>Có một bạn muốn gặp con.</p></section>`; $('.hop').onclick = open; button('Mở quà', open);
+  };
   const end = passed => {
     clock.tick(Date.now()); log.kq = exam ? (passed ? 'Qua' : 'Chưa qua') : 'Xong'; over = true; if (!s.log.includes(log)) s.log.push(log); log.d = today();
     if (resumeTo >= 0) delete s.resume;
     const out = finish({ passed, res, right, total: scored, pc: scored ? Math.round(right / scored * 100) : 100 }); write(); stop();
     const sec = Object.values(clock.ms).reduce((a, b) => a + b, 0) / 1000; $('.top').style.visibility = 'hidden';
+    const show = () => {
     stage.innerHTML = `<section class="end">${daruma(200, passed ? 'vui' : 'buon', out.both)}<h1>${esc(out.title)}</h1>${out.text ? `<p>${esc(out.text)}</p>` : ''}<div class="tiles">${[['Kinh nghiệm', '+' + out.kn, '#ffc800', 'var(--goldT)'], ['Chính xác', (scored ? Math.round(right / scored * 100) : 100) + '%', '#58cc02', 'var(--okT)'], ['Thời gian', clockTxt(sec), '#1cb0f6', 'var(--selT)']].map(([a, b, x, d], i) => `<div class="tile" style="--i:${i};--c:${x};--d:${d}">${a}<b>${b}</b></div>`).join('')}</div></section>`;
     foot.className = 'foot'; msg.innerHTML = out.msg ? `<p>${esc(out.msg)}</p>` : ''; button(out.go, out.on);
     if (out.alt) { const b = Object.assign(document.createElement('button'), { className: 'btn line', textContent: out.alt, onclick: leave }); go.after(b); }
+    };
+    if (out.qua) openGift(out.qua, show); else show();
   };
   show();
 }

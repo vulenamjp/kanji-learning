@@ -5,13 +5,14 @@ import { app, save, today, refresh, openCourse, restore } from './store.js';
 import { $, $$, esc, rb, word, sheet, note, say, I, daruma, jaOf, dayTxt, pickFile } from './ui.js';
 import { demoSvg } from './pad.js';
 import * as F from './flow.js';
+import { BAN, anh, fill, prep, card } from './thuong.js';
 export const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 const COLORS = [['#46a202', '#337501'], ['#b45fe0', '#7f35a8'], ['#00a28c', '#007565'], ['#0998dc', '#066ea0'], ['#e0509c', '#a32f6c'], ['#d07a00', '#975900']];
-const NAV = [['hoc', 'Học', I.home()], ['bang-chu', 'Bảng chữ', I.chu()], ['chuoi-ngay', 'Chuỗi ngày', I.lua()], ['bo-me', 'Bố mẹ', I.me()]];
+const NAV = [['hoc', 'Học', I.home()], ['bang-chu', 'Bảng chữ', I.chu()], ['chuoi-ngay', 'Chuỗi ngày', I.lua()], ['suu-tap', 'Sưu tập', I.the()], ['bo-me', 'Bố mẹ', I.me()]];
 export const shell = (cur, html, under = '') => {
   const { s, c } = app, known = L.learnedCards(s, c).length, all = lessonsOf(c).reduce((a, l) => a + l.items.length + l.quiz.length, 0);
   document.body.innerHTML = `<div class="app"><header><div class="stats"><span style="color:var(--sunT)">${I.lua(28)} ${L.streak(s, today())} ngày</span><span style="color:var(--goldT)">${I.set()} ${s.kn} KN</span><span style="color:var(--selT)">${I.chu()} ${known}/${all}</span></div>${under}</header><main class="scroll">${html}</main>
-  <footer class="tabs"><nav aria-label="Chính">${NAV.map(([h, t, i]) => `<a href="#${h}" ${h === cur ? 'aria-current="page"' : ''}>${i}${t}</a>`).join('')}</nav></footer></div>`;
+  <footer class="tabs"><nav aria-label="Chính">${NAV.map(([h, t, i]) => `<a href="#${h}" ${h === cur ? 'aria-current="page"' : ''}>${i}${t}${h === 'suu-tap' && s.got?.some(g => g.moi) ? '<i class="cham" role="img" aria-label="có bạn mới"></i>' : ''}</a>`).join('')}</nav></footer></div>`;
 };
 export const dayPicker = on => `<div class="days">${DAYS.map((d, i) => `<button type="button" class="opt ${on.includes(i) ? 'on' : ''}" aria-pressed="${on.includes(i)}" data-d="${i}">${d}</button>`).join('')}</div>`;
 export const bindDays = (root, on, then) => $$('.days .opt', root).forEach(b => b.onclick = () => { const i = +b.dataset.d, k = on.indexOf(i); if (k >= 0) { if (on.length === 1) return; on.splice(k, 1); } else { on.push(i); on.sort(); } b.classList.toggle('on', k < 0); b.setAttribute('aria-pressed', k < 0); then?.(); });
@@ -40,7 +41,7 @@ export function setup(done) {
 
 const wave = [0, -3, -4.6, -3, 0, 3, 4.6, 3];
 export function hoc() {
-  const d = refresh(), { s, c } = app, ls = lessonsOf(c), p = L.plan(s, c, d), cur = L.nextLesson(s, c), ndone = p.jobs.filter(j => j.done).length, ja = jaOf(c), fin = L.finishDate(s, c, d); save();
+  const d = refresh(), { s, c } = app, ls = lessonsOf(c), p = L.plan(s, c, d), cur = L.nextLesson(s, c), ndone = p.jobs.filter(j => j.done).length, ja = jaOf(c), fin = L.finishDate(s, c, d); save(); prep();
   const rest = !p.on && !p.jobs.length, all = p.jobs.length && ndone === p.jobs.length;
   const quests = () => `<h2>Hôm nay</h2>${p.jobs.length ? p.jobs.map((j, i) => `<button class="quest" data-j="${i}" ${j.done ? 'disabled' : ''}><span style="color:${j.done ? 'var(--green)' : 'var(--dim)'}">${j.done ? I.tick(30) : j.k === 'on' ? I.sao(34) : I.sach(34)}</span><span><b>${esc(F.jobName(j))}</b><span class="small mut" style="display:block">${j.done ? 'Xong' : 'Chạm để học'}</span></span></button>`).join('') : `<p class="mut" style="margin-top:.5rem">${rest ? 'Hôm nay là ngày nghỉ. Con muốn thì vẫn học thêm được.' : 'Con không còn việc nào. Con có thể ôn thêm.'}</p>`}${(all || !p.jobs.length) && Object.keys(s.cards).length ? '<button class="btn line tight" id="them" style="margin-top:1rem">Ôn thêm</button>' : ''}`;
   const goal = `<h2>Mục tiêu</h2><div class="row" style="margin-top:.6rem">${daruma(84, 'vui', cur < 0)}<div style="flex:1"><p>${esc(c.title)}</p><div class="bar" style="margin:.4rem 0 .3rem"><i style="--p:${(p.total - p.left) / p.total * 100}%;background:var(--leaf)"></i></div><p class="small mut">${p.total - p.left}/${p.total} bài${fin ? `, xong khoảng ${dayTxt(fin, true).split(', ')[1]}` : ''}</p></div></div>`;
@@ -70,12 +71,20 @@ export function hoc() {
 
 export const itemSheet = it => {
   const { s, c } = app, ja = jaOf(c), st = L.cardState(s, it.text);
-  const w = sheet(`<div class="duo">${it.strokes ? `<div id="demo">${demoSvg(it)}</div>` : ''}<div><p style="font-size:1.6rem;font-weight:900;line-height:1.2">${esc(it.meaning)}</p><dl class="defs" style="margin:.5rem 0 0">${[['Hán Việt', it.hv], ['On', it.on, 1], ['Kun', it.kun, 1], ['Đọc', it.reading, 1], ['Số nét', it.strokes?.length]].filter(x => x[1]).map(([a, b, j]) => `<dt>${a}</dt><dd${j ? ja : ''}>${esc(b)}</dd>`).join('')}</dl></div></div>
+  const w = sheet(`<div class="duo">${it.strokes ? `<div id="demo">${demoSvg(it)}</div>` : ''}<div><p style="font-size:1.6rem;font-weight:900;line-height:1.2">${esc(it.meaning)}</p>${it.on || it.kun || it.reading ? `<button class="spk" style="margin-top:.5rem" data-say="${esc(L.charSay(it))}" aria-label="Nghe âm đọc của chữ">${I.loa(24)}</button>` : ''}<dl class="defs" style="margin:.5rem 0 0">${[['Hán Việt', it.hv], ['On', it.on, 1], ['Kun', it.kun, 1], ['Đọc', it.reading, 1], ['Số nét', it.strokes?.length]].filter(x => x[1]).map(([a, b, j]) => `<dt>${a}</dt><dd${j ? ja : ''}>${esc(b)}</dd>`).join('')}</dl></div></div>
   <div>${it.words.map(x => `<div class="word"><button class="spk" data-say="${esc(x.reading || x.text)}" aria-label="Nghe đọc">${I.loa(24)}</button><div><div${ja}>${word(x.text, x.reading)}</div><div class="mut">${esc(x.meaning)}</div></div></div>`).join('')}</div>
   ${it.sentence ? `<div class="sent"><button class="spk" data-say="${esc(plain(it.sentence.text))}" aria-label="Nghe câu">${I.loa(24)}</button><div><div${ja}>${rb(it.sentence.text)}</div><div class="mut">${esc(it.sentence.vi)}</div></div></div>` : ''}
   <p class="small mut">${st ? `Trả lời đúng ${st.ok} lần, sai ${st.no} lần. Ôn lại ngày ${dayTxt(st.due).split(', ')[1]}.` : 'Con chưa học chữ này.'}</p><button class="btn" data-x>Đóng</button>`);
   const cl = w.onclick; w.onclick = e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); else if (e.target.closest('#demo')) $('#demo', w).innerHTML = demoSvg(it); else cl(e); };
 };
+export function suuTap() {
+  refresh(); const { s, c } = app, got = [...(s.got ?? [])].reverse(), own = [...new Map(got.map(g => [g.id, g])).keys()].map(id => got.filter(g => g.id === id)), left = BAN.length - own.length;
+  shell('suu-tap', `<div class="wrap"><div><h1>Bộ sưu tập của ${esc(s.name)}</h1><div class="row" style="margin-top:.6rem"><div class="bar" role="img" aria-label="${own.length} trên ${BAN.length} bạn" style="flex:1"><i style="--p:${own.length / BAN.length * 100}%"></i></div><b>${own.length}/${BAN.length}</b></div><p class="mut" style="margin-top:.6rem">${own.length ? 'Chạm vào một bạn để nghe tên và đọc lại lời nhắn.' : 'Làm quiz không sai câu nào để gặp bạn đầu tiên.'}</p></div>
+  <div class="pks">${own.map(([g, ...r]) => `<button class="pk" data-id="${g.id}">${anh(g.id)}<b lang="ja">${esc(BAN[g.id - 1].ja)}</b>${g.moi ? '<span class="chip ok">Mới</span>' : r.length ? `<span class="chip">${r.length + 1} lần</span>` : ''}</button>`).join('')}${`<div class="pk chua"><span class="anh">${I.hoi(40)}</span><b>Chưa gặp</b></div>`.repeat(Math.min(left, Math.max(3, 8 - own.length)))}</div>
+  <section class="card"><h2>Cách gặp bạn mới</h2><p class="mut" style="margin-top:.4rem">Làm hết quiz mà không sai câu nào: bài mới, ôn bài cũ, ôn chữ mỗi ngày, kiểm tra chương hoặc quiz nhảy cóc. Mỗi bài được thưởng một lần, bài nào lỡ sai thì ôn lại để nhận.</p></section></div>`);
+  fill($('.pks')); if (got.some(g => g.moi)) { s.got.forEach(g => delete g.moi); save(); }
+  $$('[data-id]').forEach(b => b.onclick = () => { const g = got.find(x => x.id === +b.dataset.id), ten = BAN[g.id - 1].ja.replace(/[♀♂]/, ''), w = sheet(`<div class="xem">${card(g)}<p class="small mut">${esc(g.t)}, ${dayTxt(g.d, true)}</p></div>${c.lang === 'ja' ? `<button class="btn line" id="doc">${I.loa(24)}<span style="margin-left:.5rem">Nghe tên</span></button>` : ''}<button class="btn" data-x>Đóng</button>`); fill(w); const d = $('#doc', w); if (d) d.onclick = () => say(ten); });
+}
 export function bangChu() {
   refresh(); const { s, c } = app, ja = jaOf(c), known = L.learnedCards(s, c).filter(x => x.item).length, items = lessonsOf(c).flatMap(l => l.items);
   shell('bang-chu', `<div class="wrap"><div><h1>${esc(c.title)}</h1><p class="mut">${items.length ? `Con đã học ${known} trên ${items.length} ${esc(c.unit)}. Chạm vào để xem lại. Thanh vàng đầy là đã nhớ chắc.` : 'Khóa này chỉ có câu hỏi.'}</p></div>${c.chapters.map(ch => { const its = ch.lessons.flatMap(l => l.items); return !its.length ? '' : `<section><h2 style="margin-bottom:.75rem">${esc(ch.title)}</h2><div class="chars">${its.map(it => { const st = L.cardState(s, it.text), n = it.text.length; return `<button class="ch ${st ? '' : 'off'} ${n > 3 ? 's' : n > 1 ? 'm' : ''}"${ja} data-t="${esc(it.text)}" aria-label="${esc(it.text)}, ${esc(it.meaning)}">${esc(it.text)}<div class="bar"><i style="--p:${st ? Math.max(15, st.b / 5 * 100) : 0}%"></i></div></button>`; }).join('')}</div></section>`; }).join('')}</div>`);

@@ -119,6 +119,16 @@ export function makeQ(kind, item, pool, rnd = Math.random) {
     return { ...base, k, options, answer: options.indexOf('Nét ' + k) };
   }
 }
+// âm đọc của riêng chữ đó: âm on rồi âm kun, không lấy từ ghép
+export const charSay = i => i.reading || [i.on, i.kun].filter(Boolean).join('、').replace(/[()]/g, '').split('、').map(x => /^[ぁ-ん]$/.test(x) ? String.fromCharCode(x.charCodeAt(0) + 96) : x).join('、') || i.text;
+// phần thưởng: bạn đầu tiên là Pikachu, sau đó chọn ngẫu nhiên bạn chưa có; đủ cả rồi thì bạn cũ quay lại
+export const nextGift = (s, n, rnd = Math.random) => { const own = new Set((s.got ?? []).map(g => g.id)), all = Array.from({ length: n }, (_, i) => i + 1), free = all.filter(i => !own.has(i)), from = free.length ? free : all; return own.size ? from[Math.floor(rnd() * from.length)] : 25; };
+// mỗi bài, mỗi chương, mỗi ngày ôn chỉ thưởng một lần (key)
+export function award(s, { key, d, name, n }, rnd = Math.random) {
+  s.got ??= []; if (s.got.some(g => g.k === key)) return null;
+  const own = new Set(s.got.map(g => g.id)), id = s.next && (!own.has(s.next) || own.size >= n) ? s.next : nextGift(s, n, rnd), g = { k: key, id, d, t: name, c: s.got.length * 7, moi: 1 };
+  s.got.push(g); s.next = nextGift(s, n, rnd); return g;
+}
 // điền từ vào câu: hai từ cùng chữ trước, rồi tới từ khác trong bài; bỏ từ gần nghĩa để chỉ có một đáp án đúng
 export function fillQ(item, w, items, rnd = Math.random) {
   const has = (a, b) => ` ${a} `.includes(` ${b} `), alike = (a, b) => pieces(a).some(x => pieces(b).some(y => has(x, y) || has(y, x))), got = [w];

@@ -1,9 +1,9 @@
 import { app, read, save, openCourse, refresh, theme, today } from './store.js';
 import { live } from './session.js';
-import { setup, hoc, bangChu, chuoiNgay } from './pages.js';
+import { setup, hoc, bangChu, chuoiNgay, suuTap } from './pages.js';
 import { pin } from './parent.js';
 import { $ } from './ui.js';
-const PAGES = { '#hoc': hoc, '#bang-chu': bangChu, '#chuoi-ngay': () => chuoiNgay(), '#bo-me': pin };
+const PAGES = { '#hoc': hoc, '#bang-chu': bangChu, '#chuoi-ngay': () => chuoiNgay(), '#suu-tap': suuTap, '#bo-me': pin };
 let shown = '', fresh = false;
 const show = () => { live?.quit(); if (fresh) return location.reload(); $('.sheet')?.remove(); shown = today(); theme(); if (!app.s) return setup(show); (PAGES[location.hash] ?? hoc)(); };
 addEventListener('hashchange', show);
