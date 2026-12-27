@@ -29,6 +29,7 @@ export function session({ type, name, idx = -1, steps, start = 0, keep, exam = f
   const bar = () => { const p = Math.round((total - (queue.length - at)) / total * 100); $('.top .bar i').style.setProperty('--p', Math.max(3, p) + '%'); $('.top .bar').setAttribute('aria-valuenow', p); };
   const button = (text, on, cls = '', off = false) => { go.hidden = !text; go.style.display = text ? '' : 'none'; go.className = 'btn ' + cls; go.textContent = text; go.disabled = off; go.onclick = on; };
   const next = () => {
+    hush(); // sang câu mới thì ngừng đọc câu cũ
     if (exam && bad > allow) return end(false);
     at++; if (resumeTo >= 0) s.resume = { course: c.id, idx, at: Math.min(at, resumeTo), right: at <= resumeTo ? right : keep?.right ?? 0, bad: at <= resumeTo ? bad : keep?.bad ?? 0, res: at <= resumeTo ? [...res] : keep?.res ?? [] };
     if (resumeTo >= 0 && at === resumeTo) keep = { right, bad, res: [...res] };
